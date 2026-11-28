@@ -28,7 +28,7 @@ import org.librefit.db.entity.Workout
 
 @Database(
     entities = [Workout::class, Exercise::class, Set::class, Measurement::class, ExerciseDC::class],
-    version = 6,
+    version = 7,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -89,6 +89,32 @@ abstract class AppDatabase : RoomDatabase() {
                     ADD COLUMN folder TEXT NOT NULL DEFAULT ''
                     """.trimIndent()
                 )
+            }
+        }
+
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                listOf(
+                    "forearmLeft",
+                    "forearmRight",
+                    "upperArmLeft",
+                    "upperArmRight",
+                    "thighLeft",
+                    "thighRight",
+                    "calfLeft",
+                    "calfRight",
+                    "hip",
+                    "waist",
+                    "chest",
+                    "shoulder"
+                ).forEach { column ->
+                    db.execSQL(
+                        """
+                        ALTER TABLE measurements
+                        ADD COLUMN $column REAL NOT NULL DEFAULT 0.0
+                        """.trimIndent()
+                    )
+                }
             }
         }
     }

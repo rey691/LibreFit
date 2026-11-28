@@ -9,11 +9,6 @@
 package org.librefit.util
 
 import org.librefit.db.entity.ExerciseDC
-import org.librefit.enums.exercise.Category
-import org.librefit.enums.exercise.Equipment
-import org.librefit.enums.exercise.Level
-import org.librefit.enums.exercise.Mechanic
-import org.librefit.enums.exercise.Muscle
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 import java.io.InputStream
@@ -32,17 +27,6 @@ import java.util.zip.ZipInputStream
  */
 object OdsExerciseImporter {
 
-    private val muscleHeaderAliases = mapOf(
-        "rücken" to Muscle.LATS,
-        "ruecken" to Muscle.LATS,
-        "brust" to Muscle.CHEST,
-        "schulter" to Muscle.SHOULDERS,
-        "bizeps" to Muscle.BICEPS,
-        "trizeps" to Muscle.TRICEPS,
-        "bauch" to Muscle.ABDOMINALS,
-        "beine" to Muscle.QUADRICEPS
-    )
-
     /**
      * Reads [input] (the raw bytes of an `.ods` file) and returns the exercises
      * it contains. Throws [IllegalArgumentException] when the file contains no
@@ -50,47 +34,7 @@ object OdsExerciseImporter {
      */
     fun import(input: InputStream): List<ExerciseDC> {
         val contentXml = readContentXml(input) ?: throw IllegalArgumentException("No content.xml")
-        val rows = parseTable(contentXml)
-        val header = rows.firstOrNull { row -> row.any { it.isNotBlank() } }
-            ?: throw IllegalArgumentException("Empty table")
-        val nameIndex = header.indexOfFirst {
-            it.equals("Übung", true) || it.equals("uebung", true) || it.equals("name", true)
-        }
-        if (nameIndex == -1) throw IllegalArgumentException("No Übung column")
-        val scoreIndexes = mutableMapOf<Int, Muscle>()
-        header.forEachIndexed { index, cell ->
-            val muscle = muscleHeaderAliases[cell.trim().lowercase()]
-            if (muscle != null) scoreIndexes[index] = muscle
-        }
-
-        return rows.drop(rows.indexOf(header) + 1)
-            .mapNotNull { row ->
-                val name = row.getOrNull(nameIndex)?.trim().orEmpty()
-                if (name.isBlank()) return@mapNotNull null
-                val scores = mutableMapOf<Muscle, Int>()
-                scoreIndexes.forEach { (index, muscle) ->
-                    val value = row.getOrNull(index)?.trim()?.replace(",", ".")?.toDoubleOrNull()
-                    if (value != null && value > 0.0) {
-                        scores[muscle] = value.toInt().coerceIn(1, 9)
-                    }
-                }
-                val primary = scores.filterValues { it >= 7 }.keys.ifEmpty {
-                    scores.maxByOrNull { it.value }?.let { setOf(it.key) } ?: emptySet()
-                }
-                val secondary = scores.filterValues { it > 0 }.filterKeys { it !in primary }.keys
-                ExerciseDC(
-                    id = idFromName(name),
-                    name = name,
-                    level = Level.BEGINNER,
-                    mechanic = Mechanic.ISOLATION,
-                    equipment = equipmentFromName(name),
-                    primaryMuscles = primary.toList(),
-                    secondaryMuscles = secondary.toList(),
-                    category = Category.STRENGTH,
-                    images = emptyList(),
-                    muscleScores = scores
-                )
-            }
+        return ExerciseTableMapper.fromRows(parseTable(contentXml))
     }
 
     private fun readContentXml(input: InputStream): InputStream? {
@@ -166,27 +110,5 @@ object OdsExerciseImporter {
             event = parser.next()
         }
         return rows
-    }
-
-    private fun idFromName(name: String): String {
-        val transliterated = name
-            .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
-            .replace("Ä", "Ae").replace("Ö", "Oe").replace("Ü", "Ue")
-        val slug = transliterated.map { c ->
-            if (c.code < 128 && c.isLetterOrDigit()) c else if (c == '-' || c == '_') c else '_'
-        }.joinToString("").replace(Regex("_+"), "_").trim('_')
-        return slug.ifBlank { "custom" }
-    }
-
-    private fun equipmentFromName(name: String): Equipment {
-        val n = name.lowercase()
-        return when {
-            "langhantel" in n || "t-bar" in n || n == "bankdrücken" -> Equipment.BARBELL
-            "kurzhantel" in n || "shrugs" in n || "farmers" in n -> Equipment.DUMBBELL
-            "kabel" in n -> Equipment.CABLE
-            "maschine" in n || "beincurls" in n || "beinstrecken" in n -> Equipment.MACHINE
-            "klimmzug" in n -> Equipment.PULL_UP_BAR
-            else -> Equipment.BODY_ONLY
-        }
     }
 }

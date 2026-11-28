@@ -20,7 +20,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.librefit.db.entity.ExerciseDC
 import org.librefit.db.repository.DatasetRepository
+import org.librefit.db.repository.MeasurementRepository
 import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.userPreferences.DialogPreference
@@ -28,14 +30,25 @@ import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.enums.userPreferences.UnitSystem
+import org.librefit.enums.exercise.Category
+import org.librefit.enums.exercise.Equipment
+import org.librefit.enums.exercise.Level
+import org.librefit.enums.exercise.Mechanic
+import org.librefit.enums.exercise.Muscle
+import org.librefit.ui.models.mappers.toEntity
 import org.librefit.ui.models.mappers.toUi
+import org.librefit.util.Csv
+import org.librefit.util.ExerciseTableMapper
+import org.librefit.util.MeasurementCsv
 import org.librefit.util.OdsExerciseImporter
+import org.librefit.util.WorkoutCsv
 import org.librefit.util.WorkoutJsonExporter
 
 class SettingsScreenViewModel(
     private val userPreferences: UserPreferencesRepository,
     private val datasetRepository: DatasetRepository,
     private val workoutRepository: WorkoutRepository,
+    private val measurementRepository: MeasurementRepository,
 ) : ViewModel() {
     val themeMode = userPreferences.themeMode
     val materialMode = userPreferences.materialMode
@@ -168,5 +181,102 @@ class SettingsScreenViewModel(
         val exercises = OdsExerciseImporter.import(content.inputStream())
         datasetRepository.upsertExercises(exercises)
         return exercises.size
+    }
+
+    /**
+     * Builds the CSV export (semicolon separated) of the custom exercises
+     * with their muscle scores.
+     */
+    suspend fun buildCustomExercisesExportCsv(): String {
+        val custom = datasetRepository.customExercises.first()
+        val header = listOf(
+            "Übung", "Rücken", "Brust", "Schulter", "Bizeps", "Trizeps", "Bauch", "Beine"
+        )
+        val lines = mutableListOf(Csv.join(header))
+        for (exercise in custom) {
+            val scores = exercise.muscleScores
+            lines.add(
+                Csv.join(
+                    listOf(
+                        exercise.name,
+                        score(scores, Muscle.LATS),
+                        score(scores, Muscle.CHEST),
+                        score(scores, Muscle.SHOULDERS),
+                        score(scores, Muscle.BICEPS),
+                        score(scores, Muscle.TRICEPS),
+                        score(scores, Muscle.ABDOMINALS),
+                        score(scores, Muscle.QUADRICEPS)
+                    )
+                )
+            )
+        }
+        return lines.joinToString("\n")
+    }
+
+    /**
+     * Parses a CSV exercise table (same columns as the `.ods` table) and adds its
+     * exercises to the dataset. Returns the number of imported exercises.
+     */
+    suspend fun importExercisesFromCsv(content: ByteArray): Int {
+        val rows = Csv.parse(content.decodeToString())
+        val exercises = ExerciseTableMapper.fromRows(rows)
+        datasetRepository.upsertExercises(exercises)
+        return exercises.size
+    }
+
+    /**
+     * Builds the CSV export (semicolon separated, one row per set) of all workout
+     * plans (routines) and their exercises.
+     */
+    suspend fun buildWorkoutPlansExportCsv(): String {
+        val routines = workoutRepository.routines.first()
+        val withExercises = routines.map { routine ->
+            workoutRepository.getWorkoutWithExercisesAndSets(routine.id)
+        }
+        return WorkoutCsv.workoutsToCsv(withExercises)
+    }
+
+    /**
+     * Builds the CSV export (semicolon separated, one row per set) of all measurements.
+     */
+    suspend fun buildMeasurementsExportCsv(): String {
+        return MeasurementCsv.measurementsToCsv(measurementRepository.measurements.first())
+    }
+
+    /**
+     * Parses a workout CSV (one row per set, as produced by [WorkoutCsv.workoutsToCsv])
+     * and adds its workouts to the database. Unknown exercise names are added to the
+     * dataset as custom exercises. Returns the number of imported workouts.
+     */
+    suspend fun importWorkoutsFromCsv(content: ByteArray): Int {
+        val dataset = datasetRepository.dataset.first()
+        val byName = dataset.associateBy { it.name.lowercase() }
+
+        val fallbacks = mutableMapOf<String, ExerciseDC>()
+
+        val workouts = WorkoutCsv.csvToWorkouts(content.decodeToString()) { name ->
+            byName[name.lowercase()]?.toEntity() ?: fallbacks.getOrPut(name) {
+                ExerciseDC(
+                    id = ExerciseTableMapper.idFromName(name),
+                    name = name,
+                    level = Level.BEGINNER,
+                    mechanic = Mechanic.ISOLATION,
+                    equipment = Equipment.BODY_ONLY,
+                    category = Category.STRENGTH,
+                    isCustomExercise = true
+                )
+            }
+        }
+
+        fallbacks.values.forEach { datasetRepository.upsertExercise(it) }
+
+        workouts.forEach { workout ->
+            workoutRepository.addWorkoutWithExercisesAndSets(workout.toEntity())
+        }
+        return workouts.size
+    }
+
+    private fun score(scores: Map<Muscle, Int>, muscle: Muscle): String {
+        return scores[muscle]?.toString().orEmpty()
     }
 }

@@ -96,6 +96,21 @@ fun SharedTransitionScope.RecentWorkoutsScreen(
         }
     }
 
+    val csvExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            val csv = viewModel.buildExportCsv()
+            scope.launch(Dispatchers.IO) {
+                runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use { stream ->
+                        stream.write(csv.toByteArray())
+                    }
+                }
+            }
+        }
+    }
+
     RecentWorkoutsScreenContent(
         workouts = workouts,
         selectedIds = selectedIds,
@@ -105,6 +120,9 @@ fun SharedTransitionScope.RecentWorkoutsScreen(
         onClearSelection = viewModel::clearSelection,
         onExportClick = {
             exportLauncher.launch("librefit_workouts.json")
+        },
+        onExportCsvClick = {
+            csvExportLauncher.launch("librefit_workouts.csv")
         },
         onOpenWorkout = onNavigateToInfoWorkout,
         animatedVisibilityScope = animatedVisibilityScope
@@ -121,6 +139,7 @@ private fun SharedTransitionScope.RecentWorkoutsScreenContent(
     onEnterSelectionMode: () -> Unit,
     onClearSelection: () -> Unit,
     onExportClick: () -> Unit,
+    onExportCsvClick: () -> Unit,
     onOpenWorkout: (Long) -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope
 ) {
@@ -133,6 +152,11 @@ private fun SharedTransitionScope.RecentWorkoutsScreenContent(
                 }
             },
             {
+                if (isSelectionMode && selectedIds.isNotEmpty()) {
+                    onExportCsvClick()
+                }
+            },
+            {
                 if (isSelectionMode) {
                     onClearSelection()
                 } else {
@@ -142,9 +166,11 @@ private fun SharedTransitionScope.RecentWorkoutsScreenContent(
         ),
         actionsIcons = persistentListOf(
             painterResource(R.drawable.ic_export),
+            painterResource(R.drawable.ic_export),
             painterResource(if (isSelectionMode) R.drawable.ic_close else R.drawable.ic_check)
         ),
         actionsEnabled = persistentListOf(
+            isSelectionMode && selectedIds.isNotEmpty(),
             isSelectionMode && selectedIds.isNotEmpty(),
             true
         ),
@@ -177,7 +203,7 @@ private fun SharedTransitionScope.RecentWorkoutsScreenContent(
                     val workout = entry.workout
                     val isSelected = workout.id in selectedIds
                     val muscleScores = MuscleScoreCalculator.aggregate(
-                        entry.exercisesWithSets.map { it.exerciseDC }
+                        entry.exercisesWithSets
                     )
 
                     ElevatedCard(
@@ -278,6 +304,7 @@ private fun RecentWorkoutsScreenPreview() {
                     onEnterSelectionMode = {},
                     onClearSelection = {},
                     onExportClick = {},
+                    onExportCsvClick = {},
                     onOpenWorkout = {},
                     animatedVisibilityScope = this
                 )

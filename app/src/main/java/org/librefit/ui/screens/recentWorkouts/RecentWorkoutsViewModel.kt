@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.ui.models.mappers.toUi
+import org.librefit.util.WorkoutCsv
 import org.librefit.util.WorkoutJsonExporter
 
 class RecentWorkoutsViewModel(
@@ -66,5 +67,13 @@ class RecentWorkoutsViewModel(
     fun buildExportJson(): String {
         val selected = completedWorkouts.value.filter { it.workout.id in _selectedIds.value }
         return WorkoutJsonExporter.workoutsToJson(selected)
+    }
+
+    /**
+     * Builds the CSV export (one row per set) for the currently selected workouts.
+     */
+    fun buildExportCsv(): String {
+        val selected = completedWorkouts.value.filter { it.workout.id in _selectedIds.value }
+        return WorkoutCsv.workoutsToCsv(selected)
     }
 }

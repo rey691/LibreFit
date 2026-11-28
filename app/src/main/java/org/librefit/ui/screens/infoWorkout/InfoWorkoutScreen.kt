@@ -315,9 +315,7 @@ private fun SharedTransitionScope.InfoWorkoutScreenContent(
 
             if (isRoutine) {
                 item {
-                    val planScores = MuscleScoreCalculator.aggregate(
-                        exercises.map { it.exerciseDC }
-                    )
+                    val planScores = MuscleScoreCalculator.aggregate(exercises)
                     if (planScores.isNotEmpty()) {
                         ElevatedCard(
                             shape = MaterialTheme.shapes.extraLarge

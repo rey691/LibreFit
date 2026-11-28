@@ -37,4 +37,10 @@ interface DatasetDao {
 
     @Query("SELECT * FROM dataset WHERE id = :id")
     fun getExerciseFlowFromId(id: String): Flow<ExerciseDC?>
+
+    @Query(
+        "DELETE FROM dataset WHERE isCustomExercise = 0 " +
+            "AND id NOT IN (SELECT idExerciseDC FROM exercises)"
+    )
+    suspend fun deleteUnreferencedStockExercises()
 }

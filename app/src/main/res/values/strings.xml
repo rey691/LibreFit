@@ -27,7 +27,7 @@
     <string name="export">Export</string>
     <string name="cancel">Cancel</string>
     <string name="muscle_scores">Muscle scores</string>
-    <string name="plan_muscle_scores">Plan muscle scores (sum)</string>
+    <string name="plan_muscle_scores">Plan muscle scores</string>
     <string name="folder">Folder</string>
     <string name="all_folders">All</string>
     <string name="no_folder">No folder</string>
@@ -38,6 +38,26 @@
     <string name="import_exercises_error">Import failed: invalid file</string>
     <string name="export_done">Export saved</string>
     <string name="export_error">Export failed</string>
+    <string name="import_exercises_csv">Import exercises from .csv</string>
+    <string name="export_exercises_csv">Export exercises (.csv)</string>
+    <string name="import_workouts_csv">Import workouts from .csv</string>
+    <string name="export_workout_plans_csv">Export workout plans (.csv)</string>
+    <string name="export_measurements_csv">Export measurements (.csv)</string>
+    <string name="import_workouts_success">Imported %1$d workouts</string>
+    <string name="import_workouts_error">Import failed: invalid file</string>
+    <string name="circumferences">Circumferences</string>
+    <string name="forearm_left">Forearm left</string>
+    <string name="forearm_right">Forearm right</string>
+    <string name="upper_arm_left">Upper arm left</string>
+    <string name="upper_arm_right">Upper arm right</string>
+    <string name="thigh_left">Thigh left</string>
+    <string name="thigh_right">Thigh right</string>
+    <string name="calf_left">Calf left</string>
+    <string name="calf_right">Calf right</string>
+    <string name="hip">Hips</string>
+    <string name="waist">Waist</string>
+    <string name="chest">Chest</string>
+    <string name="shoulder">Shoulders</string>
 
 
 

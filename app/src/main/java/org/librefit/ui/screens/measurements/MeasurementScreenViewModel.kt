@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.librefit.db.entity.Measurement
 import org.librefit.db.repository.MeasurementRepository
+import org.librefit.enums.CircumferenceType
 import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.enums.MeasurementCardState
 import org.librefit.enums.chart.MeasurementChart
@@ -146,6 +147,16 @@ class MeasurementScreenViewModel(
     }
 
 
+    private val _circumferences = MutableStateFlow<Map<CircumferenceType, Double?>>(emptyMap())
+    val circumferences = _circumferences.asStateFlow()
+
+    fun updateCircumference(type: CircumferenceType, newValue: String) {
+        _circumferences.update { current ->
+            current + (type to Formatter.parseDoubleFromString(newValue))
+        }
+    }
+
+
     private val _notes = MutableStateFlow("")
     val notes = _notes.asStateFlow()
 
@@ -202,6 +213,11 @@ class MeasurementScreenViewModel(
                 _bodyweight.update { measurement.bodyWeight }
                 _leanMass.update { measurement.muscleMassPercentage.takeIf { it != 0 } }
                 _fatMass.update { measurement.bodyFatPercentage.takeIf { it != 0 } }
+                _circumferences.update {
+                    CircumferenceType.entries.associateWith { type ->
+                        Measurement.circumferenceValue(type, measurement).takeIf { v -> v != 0.0 }
+                    }
+                }
                 _date.update { measurement.date }
             }
         }
@@ -218,6 +234,18 @@ class MeasurementScreenViewModel(
                     notes = notes.value,
                     muscleMassPercentage = leanMass.value ?: 0,
                     bodyFatPercentage = fatMass.value ?: 0,
+                    forearmLeft = circumferences.value[CircumferenceType.FOREARM_LEFT] ?: 0.0,
+                    forearmRight = circumferences.value[CircumferenceType.FOREARM_RIGHT] ?: 0.0,
+                    upperArmLeft = circumferences.value[CircumferenceType.UPPER_ARM_LEFT] ?: 0.0,
+                    upperArmRight = circumferences.value[CircumferenceType.UPPER_ARM_RIGHT] ?: 0.0,
+                    thighLeft = circumferences.value[CircumferenceType.THIGH_LEFT] ?: 0.0,
+                    thighRight = circumferences.value[CircumferenceType.THIGH_RIGHT] ?: 0.0,
+                    calfLeft = circumferences.value[CircumferenceType.CALF_LEFT] ?: 0.0,
+                    calfRight = circumferences.value[CircumferenceType.CALF_RIGHT] ?: 0.0,
+                    hip = circumferences.value[CircumferenceType.HIP] ?: 0.0,
+                    waist = circumferences.value[CircumferenceType.WAIST] ?: 0.0,
+                    chest = circumferences.value[CircumferenceType.CHEST] ?: 0.0,
+                    shoulder = circumferences.value[CircumferenceType.SHOULDER] ?: 0.0,
                     date = date.value
                 )
             )

@@ -357,5 +357,13 @@ object Formatter {
         val factor = 10.0.pow(numberOfDigits)
         return ((this - truncate(this)) * factor).toInt()
     }
+
+    /**
+     * Formats a circumference in centimeters without trailing zeros (e.g. 34.5 -> "34.5",
+     * 35.0 -> "35").
+     */
+    fun formatCircumference(value: Double): String {
+        return if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
+    }
 }
 

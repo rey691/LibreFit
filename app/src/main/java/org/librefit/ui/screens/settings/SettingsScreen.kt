@@ -177,6 +177,126 @@ fun SettingsScreen(
         }
     }
 
+    val csvExercisesImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val result = runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use {
+                        it.readBytes()
+                    } ?: throw IllegalArgumentException()
+                    viewModel.importExercisesFromCsv(bytes)
+                }
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        result.fold(
+                            onSuccess = {
+                                context.getString(R.string.import_exercises_success, it)
+                            },
+                            onFailure = { context.getString(R.string.import_exercises_error) }
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvExercisesExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildCustomExercisesExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvPlansExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildWorkoutPlansExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvWorkoutsImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val result = runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use {
+                        it.readBytes()
+                    } ?: throw IllegalArgumentException()
+                    viewModel.importWorkoutsFromCsv(bytes)
+                }
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        result.fold(
+                            onSuccess = {
+                                context.getString(R.string.import_workouts_success, it)
+                            },
+                            onFailure = { context.getString(R.string.import_workouts_error) }
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val measurementsExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildMeasurementsExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
     preferences?.let {
         PreferenceDialog(
             currentPreference = currentPreference,
@@ -242,6 +362,21 @@ fun SettingsScreen(
         },
         onImportExercisesOds = {
             odsImportLauncher.launch(arrayOf("application/vnd.oasis.opendocument.spreadsheet", "application/octet-stream"))
+        },
+        onImportExercisesCsv = {
+            csvExercisesImportLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/csv", "application/octet-stream"))
+        },
+        onExportExercisesCsv = {
+            csvExercisesExportLauncher.launch("librefit_exercises.csv")
+        },
+        onExportWorkoutPlansCsv = {
+            csvPlansExportLauncher.launch("librefit_workout_plans.csv")
+        },
+        onImportWorkoutsCsv = {
+            csvWorkoutsImportLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/csv", "application/octet-stream"))
+        },
+        onExportMeasurementsCsv = {
+            measurementsExportLauncher.launch("librefit_measurements.csv")
         }
     )
 }
@@ -275,6 +410,11 @@ private fun SettingsScreenContent(
     onExportExercises: () -> Unit,
     onExportWorkoutPlans: () -> Unit,
     onImportExercisesOds: () -> Unit,
+    onImportExercisesCsv: () -> Unit,
+    onExportExercisesCsv: () -> Unit,
+    onExportWorkoutPlansCsv: () -> Unit,
+    onImportWorkoutsCsv: () -> Unit,
+    onExportMeasurementsCsv: () -> Unit,
 ) {
     LibreFitScaffold(
         title = AnnotatedString(stringResource(id = R.string.settings)),
@@ -457,6 +597,51 @@ private fun SettingsScreenContent(
                     settingDesc = ""
                 )
             }
+
+            item {
+                SettingItem(
+                    onClick = onImportExercisesCsv,
+                    icon = painterResource(R.drawable.ic_open_new),
+                    settingName = stringResource(id = R.string.import_exercises_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportExercisesCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_exercises_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onImportWorkoutsCsv,
+                    icon = painterResource(R.drawable.ic_open_new),
+                    settingName = stringResource(id = R.string.import_workouts_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportWorkoutPlansCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_workout_plans_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportMeasurementsCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_measurements_csv),
+                    settingDesc = ""
+                )
+            }
         }
     }
 }
@@ -566,7 +751,12 @@ fun SettingsScreenPreview() {
             },
             onExportExercises = {},
             onExportWorkoutPlans = {},
-            onImportExercisesOds = {}
+            onImportExercisesOds = {},
+            onImportExercisesCsv = {},
+            onExportExercisesCsv = {},
+            onExportWorkoutPlansCsv = {},
+            onImportWorkoutsCsv = {},
+            onExportMeasurementsCsv = {}
         )
     }
 }

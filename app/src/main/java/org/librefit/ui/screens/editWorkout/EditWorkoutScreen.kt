@@ -76,7 +76,6 @@ fun SharedTransitionScope.EditWorkoutScreen(
     onNavigateToInfoExercise: (Long, String) -> Unit,
     onNavigateToAddExercises: () -> Unit,
     onNavigateToBeforeSavingScreen: (Long) -> Unit,
-    onNavigateToSuccessScreen: () -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope,
     route: Route.EditWorkoutScreen,
     viewModel: EditWorkoutScreenViewModel = koinViewModel { parametersOf(route) }
@@ -120,7 +119,6 @@ fun SharedTransitionScope.EditWorkoutScreen(
         onNavigateToInfoExercise = onNavigateToInfoExercise,
         onNavigateToAddExercises = onNavigateToAddExercises,
         onNavigateToBeforeSavingScreen = onNavigateToBeforeSavingScreen,
-        onNavigateToSuccessScreen = onNavigateToSuccessScreen,
         animatedVisibilityScope = animatedVisibilityScope,
         typeOfEdit = viewModel.getTypeOfEdit(),
         exercisesWithSets = exercises,
@@ -160,7 +158,6 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
     onNavigateToInfoExercise: (Long, String) -> Unit,
     onNavigateToAddExercises: () -> Unit,
     onNavigateToBeforeSavingScreen: (Long) -> Unit,
-    onNavigateToSuccessScreen: () -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope,
     typeOfEdit: Boolean?,
     exercisesWithSets: List<UiExerciseWithSets>,
@@ -266,7 +263,7 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
                 onNavigateToBeforeSavingScreen(workout.id)
             } else {
                 saveWorkoutWithExercisesInDB()
-                onNavigateToSuccessScreen()
+                onNavigateBack()
             }
         }),
         actionsDescription = persistentListOf(
@@ -421,7 +418,6 @@ private fun EditWorkoutScreenPreview() {
                     onNavigateToInfoExercise = { _, _ -> },
                     onNavigateToAddExercises = {},
                     onNavigateToBeforeSavingScreen = {},
-                    onNavigateToSuccessScreen = {},
                     animatedVisibilityScope = this,
                     typeOfEdit = typeOfEdit,
                     exercisesWithSets = persistentListOf(

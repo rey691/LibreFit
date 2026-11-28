@@ -221,12 +221,6 @@ fun NavigationHost(
                             onNavigateToBeforeSavingScreen = dropUnlessResumedNav { workoutId ->
                                 backStack.navigate(Route.BeforeSavingScreen(workoutId))
                             },
-                            onNavigateToSuccessScreen = dropUnlessResumed {
-                                backStack.navigate(
-                                    Route.SuccessScreen(SuccessMessage.ROUTINE_SAVED),
-                                    popUpTo = Route.MainScreen
-                                )
-                            },
                             animatedVisibilityScope = LocalNavAnimatedContentScope.current
                         )
                     }

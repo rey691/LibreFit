@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.librefit.MainDispatcherRule
 import org.librefit.db.repository.DatasetRepository
+import org.librefit.db.repository.MeasurementRepository
 import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.userPreferences.Language
@@ -133,7 +134,8 @@ class SettingsScreenViewModelTest {
         viewModel = SettingsScreenViewModel(
             userPreferencesRepository,
             mockk<DatasetRepository>(relaxed = true),
-            mockk<WorkoutRepository>(relaxed = true)
+            mockk<WorkoutRepository>(relaxed = true),
+            mockk<MeasurementRepository>(relaxed = true)
         )
     }
 
