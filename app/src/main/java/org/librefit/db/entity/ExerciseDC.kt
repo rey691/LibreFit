@@ -8,6 +8,7 @@
 
 package org.librefit.db.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlinx.serialization.Serializable
@@ -199,5 +200,7 @@ data class ExerciseDC(
     val instructions: List<String> = listOf(),
     val category: Category = Category.POWERLIFTING,
     val images: List<String> = listOf(),
+    @ColumnInfo(defaultValue = "{}")
+    val muscleScores: Map<Muscle, Int> = emptyMap(),
     val isCustomExercise: Boolean = false
 )

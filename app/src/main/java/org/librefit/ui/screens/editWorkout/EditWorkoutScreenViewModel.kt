@@ -290,6 +290,11 @@ class EditWorkoutScreenViewModel(
         syncToRepository()
     }
 
+    fun updateFolder(string: String) {
+        _workout.update { it.copy(folder = string) }
+        syncToRepository()
+    }
+
     fun isTitleEmpty(): Boolean {
         return workout.value.title.isEmpty()
     }

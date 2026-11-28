@@ -20,6 +20,24 @@
     <string name="more_options">More options</string>
     <string name="navigate_back">Back to the previous screen</string>
     <string name="library">Library</string>
+    <string name="recent_workouts">Recent workouts</string>
+    <string name="select_workouts">Select workouts</string>
+    <string name="selected_workouts">Selected workouts: %1$d</string>
+    <string name="data">Data</string>
+    <string name="export">Export</string>
+    <string name="cancel">Cancel</string>
+    <string name="muscle_scores">Muscle scores</string>
+    <string name="plan_muscle_scores">Plan muscle scores (sum)</string>
+    <string name="folder">Folder</string>
+    <string name="all_folders">All</string>
+    <string name="no_folder">No folder</string>
+    <string name="export_exercises">Export exercises (JSON)</string>
+    <string name="export_workout_plans">Export workout plans (JSON)</string>
+    <string name="import_exercises_ods">Import exercises from .ods</string>
+    <string name="import_exercises_success">Imported %1$d exercises</string>
+    <string name="import_exercises_error">Import failed: invalid file</string>
+    <string name="export_done">Export saved</string>
+    <string name="export_error">Export failed</string>
 
 
 

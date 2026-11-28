@@ -111,6 +111,7 @@ import org.librefit.ui.components.HeadlineText
 import org.librefit.ui.components.LibreFitButton
 import org.librefit.ui.components.LibreFitLazyColumn
 import org.librefit.ui.components.LibreFitScaffold
+import org.librefit.ui.components.MuscleScoreList
 import org.librefit.ui.components.animations.EmptyLottie
 import org.librefit.ui.components.charts.LibreFitCartesianChart
 import org.librefit.ui.components.charts.Point
@@ -499,6 +500,23 @@ private fun DetailsPage(
                             }
                         }
                     }
+                }
+            }
+        }
+
+        if (exercise.muscleScores.isNotEmpty()) {
+            item {
+                HeadlineText(text = stringResource(id = R.string.muscle_scores))
+                ElevatedCard(
+                    shape = MaterialTheme.shapes.extraLarge,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 10.dp)
+                ) {
+                    MuscleScoreList(
+                        scores = exercise.muscleScores,
+                        modifier = Modifier.padding(20.dp)
+                    )
                 }
             }
         }

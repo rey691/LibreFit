@@ -38,5 +38,6 @@ data class UiExerciseDC(
     val instructions: ImmutableList<String> = persistentListOf(),
     val category: Category = Category.POWERLIFTING,
     val images: ImmutableList<String> = persistentListOf(),
+    val muscleScores: Map<Muscle, Int> = emptyMap(),
     val isCustomExercise: Boolean = false
 )

@@ -16,18 +16,26 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.librefit.db.repository.DatasetRepository
 import org.librefit.db.repository.UserPreferencesRepository
+import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.userPreferences.DialogPreference
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.enums.userPreferences.UnitSystem
+import org.librefit.ui.models.mappers.toUi
+import org.librefit.util.OdsExerciseImporter
+import org.librefit.util.WorkoutJsonExporter
 
 class SettingsScreenViewModel(
     private val userPreferences: UserPreferencesRepository,
+    private val datasetRepository: DatasetRepository,
+    private val workoutRepository: WorkoutRepository,
 ) : ViewModel() {
     val themeMode = userPreferences.themeMode
     val materialMode = userPreferences.materialMode
@@ -129,5 +137,36 @@ class SettingsScreenViewModel(
             is UnitSystem -> saveUnitSystem(newPreference)
             is RoutineUpdateMode -> saveRoutineUpdateMode(newPreference)
         }
+    }
+
+    /**
+     * Builds the JSON export of the user's custom exercises, including their
+     * muscle scores.
+     */
+    suspend fun buildCustomExercisesExportJson(): String {
+        val custom = datasetRepository.customExercises.first()
+        return WorkoutJsonExporter.exercisesToJson(custom.map { it.toUi() })
+    }
+
+    /**
+     * Builds the JSON export of all workout plans (routines) with their
+     * exercises and sets.
+     */
+    suspend fun buildWorkoutPlansExportJson(): String {
+        val routines = workoutRepository.routines.first()
+        val withExercises = routines.map { routine ->
+            workoutRepository.getWorkoutWithExercisesAndSets(routine.id)
+        }
+        return WorkoutJsonExporter.workoutsToJson(withExercises)
+    }
+
+    /**
+     * Parses an `.ods` exercise table and adds its exercises to the dataset.
+     * Returns the number of imported exercises.
+     */
+    suspend fun importExercisesFromOds(content: ByteArray): Int {
+        val exercises = OdsExerciseImporter.import(content.inputStream())
+        datasetRepository.upsertExercises(exercises)
+        return exercises.size
     }
 }

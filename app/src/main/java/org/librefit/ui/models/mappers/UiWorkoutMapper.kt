@@ -20,6 +20,7 @@ fun Workout.toUi(): UiWorkout {
         state = this.state,
         timeElapsed = this.timeElapsed,
         position = this.position,
+        folder = this.folder,
         created = this.created,
         completed = this.completed
     )
@@ -34,6 +35,7 @@ fun UiWorkout.toEntity(): Workout {
         state = this.state,
         timeElapsed = this.timeElapsed,
         position = this.position,
+        folder = this.folder,
         created = this.created,
         completed = this.completed
     )

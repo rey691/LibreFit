@@ -68,8 +68,15 @@ class DatasetRepository(
                 // All entries of all enums must be annotated with @SerialName with its corresponding value in json file
                 val exercises = json.decodeFromString<List<ExerciseDC>>(jsonFile)
 
+                // Merge the user's personal exercises (with muscle scores) into the dataset
+                val userExercises = runCatching {
+                    context.resources.openRawResource(R.raw.meine_uebungen).bufferedReader().use {
+                        json.decodeFromString<List<ExerciseDC>>(it.readText())
+                    }
+                }.getOrDefault(emptyList())
+
                 // Set the dataset into the database using the DAO
-                datasetDao.setDataset(exercises)
+                datasetDao.setDataset(exercises + userExercises)
 
                 // Save version
                 userPreferencesRepository.savePastVersionCode(currentVersion)
@@ -78,6 +85,10 @@ class DatasetRepository(
     }
 
     val customExercises = datasetDao.getCustomExercises()
+
+    suspend fun upsertExercises(exercisesDC: List<ExerciseDC>) {
+        datasetDao.setDataset(exercisesDC)
+    }
 
     suspend fun upsertExercise(exerciseDC: ExerciseDC) {
         datasetDao.upsertExercise(exerciseDC)

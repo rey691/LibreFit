@@ -49,6 +49,8 @@ data class Workout(
     val timeElapsed: Int = 0,
     @ColumnInfo(defaultValue = "0")
     val position: Int = 0,
+    @ColumnInfo(defaultValue = "")
+    val folder: String = "",
     @Serializable(with = LocalDateTimeSerializer::class)
     val created: LocalDateTime = LocalDateTime.now(),
     @Serializable(with = LocalDateTimeSerializer::class)

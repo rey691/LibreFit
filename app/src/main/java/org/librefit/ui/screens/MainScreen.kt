@@ -33,8 +33,8 @@ import org.librefit.enums.pages.MainScreenPages
 import org.librefit.ui.components.GetAppNameInAnnotatedBuilder
 import org.librefit.ui.components.LibreFitScaffold
 import org.librefit.ui.screens.home.HomeScreen
-import org.librefit.ui.screens.library.LibraryScreen
 import org.librefit.ui.screens.profile.ProfileScreen
+import org.librefit.ui.screens.recentWorkouts.RecentWorkoutsScreen
 
 
 @OptIn(ExperimentalSharedTransitionApi::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -106,14 +106,14 @@ fun SharedTransitionScope.MainScreen(
                             Icon(
                                 painter = painterResource(
                                     id = when (page) {
-                                        MainScreenPages.LIBRARY -> if (selected) R.drawable.ic_library_filled else R.drawable.ic_library
+                                        MainScreenPages.LIBRARY -> R.drawable.ic_history
                                         MainScreenPages.HOME -> if (selected) R.drawable.ic_home_filled else R.drawable.ic_home
                                         MainScreenPages.PROFILE -> if (selected) R.drawable.ic_person_filled else R.drawable.ic_person
                                     }
                                 ),
                                 contentDescription = stringResource(
                                     id = when (page) {
-                                        MainScreenPages.LIBRARY -> R.string.library
+                                        MainScreenPages.LIBRARY -> R.string.recent_workouts
                                         MainScreenPages.HOME -> R.string.home
                                         MainScreenPages.PROFILE -> R.string.profile
                                     }
@@ -124,7 +124,7 @@ fun SharedTransitionScope.MainScreen(
                             Text(
                                 text = stringResource(
                                     id = when (page) {
-                                        MainScreenPages.LIBRARY -> R.string.library
+                                        MainScreenPages.LIBRARY -> R.string.recent_workouts
                                         MainScreenPages.HOME -> R.string.home
                                         MainScreenPages.PROFILE -> R.string.profile
                                     }
@@ -142,7 +142,10 @@ fun SharedTransitionScope.MainScreen(
             contentPadding = innerPadding
         ) { pageIndex ->
             when (pageIndex) {
-                0 -> LibraryScreen()
+                0 -> RecentWorkoutsScreen(
+                    onNavigateToInfoWorkout = onNavigateToInfoWorkout,
+                    animatedVisibilityScope = animatedVisibilityScope
+                )
                 1 -> HomeScreen(
                     onNavigateToInfoWorkout = onNavigateToInfoWorkout,
                     onNavigateToRequestPermissionScreen = onNavigateToRequestPermissionScreen,

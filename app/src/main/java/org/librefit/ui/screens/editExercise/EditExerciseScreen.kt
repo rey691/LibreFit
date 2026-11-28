@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
@@ -33,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +52,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,11 +71,13 @@ import org.librefit.enums.exercise.Mechanic
 import org.librefit.enums.exercise.Muscle
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.nav.Route
+import org.librefit.ui.components.HeadlineText
 import org.librefit.ui.components.LibreFitLazyColumn
 import org.librefit.ui.components.LibreFitScaffold
 import org.librefit.ui.components.dialogs.ConfirmDialog
 import org.librefit.ui.theme.LibreFitTheme
 import org.librefit.util.Formatter.exerciseEnumToStringId
+import org.librefit.util.MuscleScoreCalculator
 
 @Composable
 fun SharedTransitionScope.EditExerciseScreen(
@@ -104,12 +109,14 @@ fun SharedTransitionScope.EditExerciseScreen(
         instructions = exerciseDC.instructions,
         category = exerciseDC.category,
         images = exerciseDC.images,
+        muscleScores = exerciseDC.muscleScores,
         showExercisesImages = showExercisesImages,
         navigateBack = onNavigateBack,
         animatedVisibilityScope = animatedVisibilityScope,
         updateValue = viewModel::updateValue,
         updatePrimaryMuscles = viewModel::updatePrimaryMuscles,
         updateSecondaryMuscles = viewModel::updateSecondaryMuscles,
+        updateMuscleScore = viewModel::updateMuscleScore,
         saveExercise = viewModel::saveExercise,
         updateName = viewModel::updateName,
         updateInstructions = viewModel::updateInstructions,
@@ -133,12 +140,14 @@ private fun SharedTransitionScope.EditExerciseScreenContent(
     instructions: List<String>,
     images: List<String>,
     category: Category,
+    muscleScores: Map<Muscle, Int>,
     showExercisesImages: Boolean?,
     animatedVisibilityScope: AnimatedVisibilityScope,
     navigateBack: () -> Unit,
     updateValue: (ExerciseProperty) -> Unit,
     updatePrimaryMuscles: (Muscle) -> Unit,
     updateSecondaryMuscles: (Muscle) -> Unit,
+    updateMuscleScore: (Muscle, Int) -> Unit,
     updateInstructions: (String) -> Unit,
     updateName: (String) -> Unit,
     saveExercise: () -> Unit,
@@ -304,6 +313,52 @@ private fun SharedTransitionScope.EditExerciseScreenContent(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
+            item {
+                HeadlineText(text = stringResource(R.string.muscle_scores))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    MuscleScoreCalculator.ratedMuscles.forEach { muscle ->
+                        MuscleScoreStepperRow(
+                            muscle = muscle,
+                            score = muscleScores[muscle] ?: 0,
+                            onScoreChange = { newScore -> updateMuscleScore(muscle, newScore) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MuscleScoreStepperRow(
+    muscle: Muscle,
+    score: Int,
+    onScoreChange: (Int) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(text = stringResource(exerciseEnumToStringId(muscle)))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(
+                onClick = { onScoreChange((score - 1).coerceAtLeast(0)) },
+                enabled = score > 0
+            ) {
+                Text(text = "\u2212")
+            }
+            Text(
+                text = score.toString(),
+                modifier = Modifier.padding(horizontal = 8.dp),
+                fontWeight = FontWeight.SemiBold
+            )
+            TextButton(
+                onClick = { onScoreChange((score + 1).coerceAtMost(9)) },
+                enabled = score < 9
+            ) {
+                Text(text = "+")
+            }
         }
     }
 }
@@ -416,11 +471,13 @@ private fun EditExerciseScreenContentPreview() {
                     instructions = e.instructions,
                     category = e.category,
                     images = e.images,
+                    muscleScores = e.muscleScores,
                     showExercisesImages = null,
                     animatedVisibilityScope = this,
                     saveExercise = {},
                     updatePrimaryMuscles = {},
                     updateSecondaryMuscles = {},
+                    updateMuscleScore = { _, _ -> },
                     updateValue = {},
                     updateInstructions = {},
                     updateName = {},

@@ -133,6 +133,7 @@ fun SharedTransitionScope.EditWorkoutScreen(
         defaultBarWeight = defaultBarWeight,
         updateTitle = viewModel::updateTitle,
         updateNotes = viewModel::updateNotes,
+        updateFolder = viewModel::updateFolder,
         updateSetTime = viewModel::updateSetTime,
         updateSetReps = viewModel::updateSetReps,
         updateSetLoad = viewModel::updateSetLoad,
@@ -172,6 +173,7 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
     defaultBarWeight: Double?,
     updateTitle: (String) -> Unit,
     updateNotes: (String) -> Unit,
+    updateFolder: (String) -> Unit,
     deleteSet: (Long) -> Unit,
     updateSetTime: (Int, Long) -> Unit,
     updateSetReps: (Int, Long) -> Unit,
@@ -322,6 +324,18 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
                 )
             }
             item {
+                OutlinedTextField(
+                    shape = MaterialTheme.shapes.large,
+                    value = workout.folder,
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    onValueChange = { newFolder ->
+                        updateFolder(newFolder)
+                    },
+                    label = { Text(text = stringResource(id = R.string.folder)) },
+                )
+            }
+            item {
                 HorizontalDivider()
             }
             if (exercisesWithSets.isEmpty()) {
@@ -445,6 +459,7 @@ private fun EditWorkoutScreenPreview() {
                     defaultBarWeight = null,
                     updateTitle = { _ -> },
                     updateNotes = { _ -> },
+                    updateFolder = { _ -> },
                     addSetToExercise = { _ -> },
                     deleteExercise = { _ -> },
                     deleteSet = { _ -> },

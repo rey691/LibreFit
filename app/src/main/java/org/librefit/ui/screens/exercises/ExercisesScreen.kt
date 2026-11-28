@@ -94,6 +94,7 @@ import org.librefit.enums.exercise.Muscle
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.ui.components.LibreFitLazyColumn
 import org.librefit.ui.components.LibreFitScaffold
+import org.librefit.ui.components.MuscleScoreChips
 import org.librefit.ui.components.animations.NoResultLottie
 import org.librefit.ui.components.dialogs.ConfirmDialog
 import org.librefit.ui.models.UiExerciseDC
@@ -588,6 +589,10 @@ private fun SharedTransitionScope.ItemExerciseDC(
                                 style = MaterialTheme.typography.bodyMedium
                             )
                         }
+                        MuscleScoreChips(
+                            scores = exercise.muscleScores,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
                     }
                     IconButton(
                         onClick = onInfo,

@@ -28,6 +28,7 @@ data class UiWorkout(
     val state: WorkoutState = WorkoutState.COMPLETED,
     val timeElapsed: Int = 0,
     val position: Int = 0,
+    val folder: String = "",
     val created: LocalDateTime = LocalDateTime.now(),
     val completed: LocalDateTime = LocalDateTime.now()
 )

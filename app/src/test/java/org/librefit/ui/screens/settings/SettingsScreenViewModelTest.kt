@@ -16,7 +16,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.librefit.MainDispatcherRule
+import org.librefit.db.repository.DatasetRepository
 import org.librefit.db.repository.UserPreferencesRepository
+import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
 import org.librefit.enums.userPreferences.ThemeMode
@@ -128,7 +130,11 @@ class SettingsScreenViewModelTest {
         }
 
         // Arrange: Create the ViewModel instance with the mock repository
-        viewModel = SettingsScreenViewModel(userPreferencesRepository)
+        viewModel = SettingsScreenViewModel(
+            userPreferencesRepository,
+            mockk<DatasetRepository>(relaxed = true),
+            mockk<WorkoutRepository>(relaxed = true)
+        )
     }
 
     @Test
