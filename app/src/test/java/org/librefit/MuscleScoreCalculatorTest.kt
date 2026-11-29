@@ -78,10 +78,28 @@ class MuscleScoreCalculatorTest {
     }
 
     @Test
-    fun `rated muscles contain the seven user groups`() {
+    fun `rated muscles contain the thirteen user groups`() {
         val rated = MuscleScoreCalculator.ratedMuscles
 
-        assertEquals(7, rated.size)
-        assertTrue(rated.containsAll(setOf(Muscle.LATS, Muscle.CHEST, Muscle.QUADRICEPS)))
+        assertEquals(13, rated.size)
+        assertTrue(
+            rated.containsAll(
+                setOf(
+                    Muscle.LATS,
+                    Muscle.TRAPS,
+                    Muscle.LOWER_BACK,
+                    Muscle.CHEST,
+                    Muscle.SHOULDERS,
+                    Muscle.BICEPS,
+                    Muscle.FOREARMS,
+                    Muscle.TRICEPS,
+                    Muscle.ABDOMINALS,
+                    Muscle.QUADRICEPS,
+                    Muscle.HAMSTRINGS,
+                    Muscle.GLUTES,
+                    Muscle.CALVES
+                )
+            )
+        )
     }
 }

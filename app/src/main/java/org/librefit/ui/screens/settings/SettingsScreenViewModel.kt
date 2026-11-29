@@ -40,6 +40,7 @@ import org.librefit.ui.models.mappers.toUi
 import org.librefit.util.Csv
 import org.librefit.util.ExerciseTableMapper
 import org.librefit.util.MeasurementCsv
+import org.librefit.util.MuscleScoreCalculator
 import org.librefit.util.OdsExerciseImporter
 import org.librefit.util.WorkoutCsv
 import org.librefit.util.WorkoutJsonExporter
@@ -184,29 +185,40 @@ class SettingsScreenViewModel(
     }
 
     /**
+     * German column headers of the muscle score CSV export, keyed by [Muscle].
+     */
+    private val muscleExportHeaders = mapOf(
+        Muscle.LATS to "Latissimus",
+        Muscle.TRAPS to "Trapezius",
+        Muscle.LOWER_BACK to "Mittlerer/Unterer Rücken",
+        Muscle.CHEST to "Brust",
+        Muscle.SHOULDERS to "Schulter",
+        Muscle.BICEPS to "Bizeps",
+        Muscle.FOREARMS to "Unterarme",
+        Muscle.TRICEPS to "Trizeps",
+        Muscle.ABDOMINALS to "Bauch",
+        Muscle.QUADRICEPS to "Quadriceps",
+        Muscle.HAMSTRINGS to "Hamstrings",
+        Muscle.GLUTES to "Glutes",
+        Muscle.CALVES to "Wade"
+    )
+
+    /**
      * Builds the CSV export (semicolon separated) of the custom exercises
      * with their muscle scores.
      */
     suspend fun buildCustomExercisesExportCsv(): String {
         val custom = datasetRepository.customExercises.first()
-        val header = listOf(
-            "Übung", "Rücken", "Brust", "Schulter", "Bizeps", "Trizeps", "Bauch", "Beine"
+        val lines = mutableListOf(
+            Csv.join(
+                listOf("Übung") + MuscleScoreCalculator.ratedMuscles.map { muscleExportHeaders.getValue(it) }
+            )
         )
-        val lines = mutableListOf(Csv.join(header))
         for (exercise in custom) {
             val scores = exercise.muscleScores
             lines.add(
                 Csv.join(
-                    listOf(
-                        exercise.name,
-                        score(scores, Muscle.LATS),
-                        score(scores, Muscle.CHEST),
-                        score(scores, Muscle.SHOULDERS),
-                        score(scores, Muscle.BICEPS),
-                        score(scores, Muscle.TRICEPS),
-                        score(scores, Muscle.ABDOMINALS),
-                        score(scores, Muscle.QUADRICEPS)
-                    )
+                    listOf(exercise.name) + MuscleScoreCalculator.ratedMuscles.map { score(scores, it) }
                 )
             )
         }
@@ -234,6 +246,16 @@ class SettingsScreenViewModel(
             workoutRepository.getWorkoutWithExercisesAndSets(routine.id)
         }
         return WorkoutCsv.workoutsToCsv(withExercises)
+    }
+
+    /**
+     * Builds the CSV export (semicolon separated, one row per set) of all completed
+     * workouts.
+     */
+    suspend fun buildCompletedWorkoutsExportCsv(): String {
+        return WorkoutCsv.workoutsToCsv(
+            workoutRepository.completedWorkoutsWithExercisesAndSets.first().map { it.toUi() }
+        )
     }
 
     /**

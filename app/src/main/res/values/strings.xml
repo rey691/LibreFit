@@ -21,8 +21,6 @@
     <string name="navigate_back">Back to the previous screen</string>
     <string name="library">Library</string>
     <string name="recent_workouts">Recent workouts</string>
-    <string name="select_workouts">Select workouts</string>
-    <string name="selected_workouts">Selected workouts: %1$d</string>
     <string name="data">Data</string>
     <string name="export">Export</string>
     <string name="cancel">Cancel</string>
@@ -42,6 +40,7 @@
     <string name="export_exercises_csv">Export exercises (.csv)</string>
     <string name="import_workouts_csv">Import workouts from .csv</string>
     <string name="export_workout_plans_csv">Export workout plans (.csv)</string>
+    <string name="export_workouts_csv">Export workouts (.csv)</string>
     <string name="export_measurements_csv">Export measurements (.csv)</string>
     <string name="import_workouts_success">Imported %1$d workouts</string>
     <string name="import_workouts_error">Import failed: invalid file</string>

@@ -67,8 +67,18 @@ class DatasetRepository(
                     }
                 }.getOrDefault(emptyList())
 
-                // Set the dataset into the database using the DAO
-                datasetDao.setDataset(userExercises)
+                if (userExercises.isNotEmpty()) {
+                    val bundled = userExercises.map { it.copy(isBundled = true) }
+
+                    // Set the dataset into the database using the DAO
+                    datasetDao.setDataset(bundled)
+
+                    // Remove the exercises of previous app versions unless they are referenced
+                    // by workouts and still part of the bundled dataset
+                    datasetDao.deleteReplacedBundledExercises(bundled.map { it.id })
+                } else {
+                    datasetDao.setDataset(userExercises)
+                }
 
                 // Remove the former built-in exercises unless they are referenced by workouts
                 datasetDao.deleteUnreferencedStockExercises()

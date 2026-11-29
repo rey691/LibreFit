@@ -21,19 +21,31 @@ import org.librefit.enums.exercise.Muscle
  * [ExerciseDC.muscleScores].
  *
  * The header row must have a column named like "Übung" (the exercise name) and optionally
- * the muscle group columns "Rücken", "Brust", "Schulter", "Bizeps", "Trizeps", "Bauch" and
- * "Beine" holding integer scores from 0 to 9. An optional "ID" column is ignored.
+ * muscle group columns (see [muscleHeaderAliases]) holding integer scores from 0 to 9.
+ * An optional "ID" column is ignored.
  */
 object ExerciseTableMapper {
 
     val muscleHeaderAliases = mapOf(
         "r\u00fccken" to Muscle.LATS,
         "ruecken" to Muscle.LATS,
+        "latissimus" to Muscle.LATS,
+        "trapezius" to Muscle.TRAPS,
+        "mittlerer/unterer r\u00fccken" to Muscle.LOWER_BACK,
+        "unterer r\u00fccken" to Muscle.LOWER_BACK,
+        "mittlerer r\u00fccken" to Muscle.MIDDLE_BACK,
         "brust" to Muscle.CHEST,
         "schulter" to Muscle.SHOULDERS,
         "bizeps" to Muscle.BICEPS,
+        "unterarme" to Muscle.FOREARMS,
+        "unterarm" to Muscle.FOREARMS,
         "trizeps" to Muscle.TRICEPS,
         "bauch" to Muscle.ABDOMINALS,
+        "quadriceps" to Muscle.QUADRICEPS,
+        "hamstrings" to Muscle.HAMSTRINGS,
+        "glutes" to Muscle.GLUTES,
+        "wade" to Muscle.CALVES,
+        "waden" to Muscle.CALVES,
         "beine" to Muscle.QUADRICEPS
     )
 
@@ -82,8 +94,9 @@ object ExerciseTableMapper {
 
     fun idFromName(name: String): String {
         val transliterated = name
-            .replace("\u00e4", "ae").replace("\u00f6", "oe").replace("\u00fc", "ue").replace("\u00df", "ss")
-            .replace("\u00c4", "Ae").replace("\u00d6", "Oe").replace("\u00dc", "Ue")
+            .replace('\u2013', '-')
+            .replace("\u00e4", "a").replace("\u00f6", "o").replace("\u00fc", "u").replace("\u00df", "ss")
+            .replace("\u00c4", "A").replace("\u00d6", "O").replace("\u00dc", "U")
         val slug = transliterated.map { c ->
             if (c.code < 128 && c.isLetterOrDigit()) c else if (c == '-' || c == '_') c else '_'
         }.joinToString("").replace(Regex("_+"), "_").trim('_')

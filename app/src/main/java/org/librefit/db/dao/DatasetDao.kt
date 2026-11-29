@@ -43,4 +43,11 @@ interface DatasetDao {
             "AND id NOT IN (SELECT idExerciseDC FROM exercises)"
     )
     suspend fun deleteUnreferencedStockExercises()
+
+    @Query(
+        "DELETE FROM dataset WHERE isBundled = 1 " +
+            "AND id NOT IN (:bundledIds) " +
+            "AND id NOT IN (SELECT idExerciseDC FROM exercises)"
+    )
+    suspend fun deleteReplacedBundledExercises(bundledIds: List<String>)
 }

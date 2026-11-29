@@ -6,16 +6,25 @@
     "mechanic": "compound",
     "equipment": "barbell",
     "primaryMuscles": [
-      "lats",
+      "traps",
+      "lower back",
       "quadriceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "forearms",
+      "hamstrings",
+      "glutes"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 8,
-      "quadriceps": 8
+      "traps": 8,
+      "lower back": 8,
+      "forearms": 4,
+      "quadriceps": 8,
+      "hamstrings": 4,
+      "glutes": 4
     },
     "isCustomExercise": true
   },
@@ -29,14 +38,22 @@
       "quadriceps"
     ],
     "secondaryMuscles": [
-      "lats"
+      "traps",
+      "lower back",
+      "forearms",
+      "hamstrings",
+      "glutes"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 6,
-      "quadriceps": 8
+      "traps": 6,
+      "lower back": 6,
+      "forearms": 4,
+      "quadriceps": 8,
+      "hamstrings": 4,
+      "glutes": 4
     },
     "isCustomExercise": true
   },
@@ -51,14 +68,19 @@
       "shoulders",
       "biceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "traps",
+      "forearms"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 8,
+      "traps": 4,
       "shoulders": 7,
-      "biceps": 7
+      "biceps": 7,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -73,14 +95,19 @@
       "shoulders",
       "biceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "traps",
+      "forearms"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 8,
+      "traps": 4,
       "shoulders": 8,
-      "biceps": 9
+      "biceps": 9,
+      "forearms": 3
     },
     "isCustomExercise": true
   },
@@ -91,14 +118,16 @@
     "mechanic": "compound",
     "equipment": "pull-up bar",
     "primaryMuscles": [
-      "lats"
+      "lats",
+      "forearms"
     ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 4
+      "lats": 4,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -113,14 +142,21 @@
       "shoulders",
       "biceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "traps",
+      "lower back",
+      "forearms"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 7,
+      "traps": 4,
+      "lower back": 4,
       "shoulders": 8,
-      "biceps": 8
+      "biceps": 8,
+      "forearms": 3
     },
     "isCustomExercise": true
   },
@@ -135,15 +171,21 @@
     ],
     "secondaryMuscles": [
       "lats",
-      "biceps"
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 6,
+      "traps": 4,
+      "lower back": 4,
       "shoulders": 8,
-      "biceps": 4
+      "biceps": 4,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -158,15 +200,21 @@
     ],
     "secondaryMuscles": [
       "lats",
-      "biceps"
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 5,
+      "traps": 4,
+      "lower back": 4,
       "shoulders": 6,
-      "biceps": 4
+      "biceps": 4,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -181,15 +229,19 @@
       "shoulders"
     ],
     "secondaryMuscles": [
-      "biceps"
+      "traps",
+      "biceps",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 5,
+      "traps": 4,
       "shoulders": 5,
-      "biceps": 4
+      "biceps": 4,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -204,15 +256,21 @@
       "shoulders"
     ],
     "secondaryMuscles": [
-      "biceps"
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 7,
+      "traps": 4,
+      "lower back": 2,
       "shoulders": 7,
-      "biceps": 4
+      "biceps": 4,
+      "forearms": 3
     },
     "isCustomExercise": true
   },
@@ -226,14 +284,20 @@
       "lats"
     ],
     "secondaryMuscles": [
-      "biceps"
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 8,
-      "biceps": 5
+      "traps": 4,
+      "lower back": 2,
+      "biceps": 5,
+      "forearms": 3
     },
     "isCustomExercise": true
   },
@@ -244,17 +308,19 @@
     "mechanic": "isolation",
     "equipment": "body only",
     "primaryMuscles": [
-      "lats"
+      "traps"
     ],
     "secondaryMuscles": [
-      "shoulders"
+      "shoulders",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 5,
-      "shoulders": 3
+      "traps": 5,
+      "shoulders": 3,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -269,15 +335,19 @@
       "shoulders"
     ],
     "secondaryMuscles": [
-      "biceps"
+      "traps",
+      "biceps",
+      "forearms"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 7,
+      "traps": 4,
       "shoulders": 7,
-      "biceps": 4
+      "biceps": 4,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -292,14 +362,19 @@
       "shoulders",
       "biceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "traps",
+      "forearms"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
       "lats": 7,
+      "traps": 4,
       "shoulders": 8,
-      "biceps": 8
+      "biceps": 8,
+      "forearms": 3
     },
     "isCustomExercise": true
   },
@@ -310,14 +385,16 @@
     "mechanic": "compound",
     "equipment": "body only",
     "primaryMuscles": [
-      "lats"
+      "lats",
+      "forearms"
     ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 4
+      "lats": 4,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -328,7 +405,7 @@
     "mechanic": "isolation",
     "equipment": "body only",
     "primaryMuscles": [
-      "lats",
+      "traps",
       "shoulders"
     ],
     "secondaryMuscles": [],
@@ -336,8 +413,30 @@
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 5,
+      "traps": 5,
       "shoulders": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Hyperextensions_mit_Gewicht",
+    "name": "Hyperextensions mit Gewicht",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lower back",
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lower back": 5,
+      "hamstrings": 5,
+      "glutes": 5
     },
     "isCustomExercise": true
   },
@@ -661,13 +760,13 @@
       "shoulders"
     ],
     "secondaryMuscles": [
-      "lats"
+      "traps"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 4,
+      "traps": 4,
       "shoulders": 7
     },
     "isCustomExercise": true
@@ -682,13 +781,13 @@
       "shoulders"
     ],
     "secondaryMuscles": [
-      "lats"
+      "traps"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 4,
+      "traps": 4,
       "shoulders": 7
     },
     "isCustomExercise": true
@@ -756,6 +855,29 @@
     "isCustomExercise": true
   },
   {
+    "id": "Schulterdrucken_-_Langhantel_zum_Nacken",
+    "name": "Schulterdrücken – Langhantel zum Nacken",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "triceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 4,
+      "shoulders": 5,
+      "triceps": 4
+    },
+    "isCustomExercise": true
+  },
+  {
     "id": "Langhantelcurl",
     "name": "Langhantelcurl",
     "level": "beginner",
@@ -792,8 +914,8 @@
     "isCustomExercise": true
   },
   {
-    "id": "Reverscurl_sitzend",
-    "name": "Reverscurl sitzend",
+    "id": "Reeverscurl_sitzend",
+    "name": "Reeverscurl sitzend",
     "level": "beginner",
     "mechanic": "isolation",
     "equipment": "body only",
@@ -818,12 +940,15 @@
     "primaryMuscles": [
       "biceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "forearms"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "biceps": 5
+      "biceps": 5,
+      "forearms": 4
     },
     "isCustomExercise": true
   },
@@ -869,19 +994,22 @@
     "isCustomExercise": true
   },
   {
-    "id": "Bankdrucken",
-    "name": "Bankdrücken",
+    "id": "Bankdrucken_enger_Griff",
+    "name": "Bankdrücken enger Griff",
     "level": "beginner",
     "mechanic": "compound",
     "equipment": "barbell",
     "primaryMuscles": [
       "triceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "chest"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
+      "chest": 3,
       "triceps": 7
     },
     "isCustomExercise": true
@@ -977,8 +1105,8 @@
     "isCustomExercise": true
   },
   {
-    "id": "Reeverse_Crunch_an_Bank",
-    "name": "Reeverse Crunch an Bank",
+    "id": "Reverse_Crunch_an_Bank",
+    "name": "Reverse Crunch an Bank",
     "level": "beginner",
     "mechanic": "isolation",
     "equipment": "body only",
@@ -1040,16 +1168,20 @@
       "quadriceps"
     ],
     "secondaryMuscles": [
-      "lats",
-      "abdominals"
+      "lower back",
+      "abdominals",
+      "hamstrings",
+      "glutes"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 3,
+      "lower back": 3,
       "abdominals": 3,
-      "quadriceps": 9
+      "quadriceps": 9,
+      "hamstrings": 4,
+      "glutes": 4
     },
     "isCustomExercise": true
   },
@@ -1063,16 +1195,18 @@
       "quadriceps"
     ],
     "secondaryMuscles": [
-      "lats",
-      "abdominals"
+      "abdominals",
+      "hamstrings",
+      "glutes"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 3,
       "abdominals": 3,
-      "quadriceps": 8
+      "quadriceps": 8,
+      "hamstrings": 3,
+      "glutes": 3
     },
     "isCustomExercise": true
   },
@@ -1085,12 +1219,17 @@
     "primaryMuscles": [
       "quadriceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 8
+      "quadriceps": 7,
+      "hamstrings": 3,
+      "glutes": 3
     },
     "isCustomExercise": true
   },
@@ -1103,12 +1242,17 @@
     "primaryMuscles": [
       "quadriceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 7
+      "quadriceps": 7,
+      "hamstrings": 3,
+      "glutes": 3
     },
     "isCustomExercise": true
   },
@@ -1121,12 +1265,19 @@
     "primaryMuscles": [
       "quadriceps"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "forearms",
+      "hamstrings",
+      "glutes"
+    ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 7
+      "forearms": 4,
+      "quadriceps": 7,
+      "hamstrings": 6,
+      "glutes": 6
     },
     "isCustomExercise": true
   },
@@ -1137,14 +1288,16 @@
     "mechanic": "compound",
     "equipment": "barbell",
     "primaryMuscles": [
-      "quadriceps"
+      "hamstrings",
+      "glutes"
     ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 7
+      "hamstrings": 7,
+      "glutes": 7
     },
     "isCustomExercise": true
   },
@@ -1155,14 +1308,16 @@
     "mechanic": "isolation",
     "equipment": "machine",
     "primaryMuscles": [
-      "quadriceps"
+      "hamstrings",
+      "glutes"
     ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 5
+      "hamstrings": 5,
+      "glutes": 5
     },
     "isCustomExercise": true
   },
@@ -1191,14 +1346,14 @@
     "mechanic": "isolation",
     "equipment": "machine",
     "primaryMuscles": [
-      "quadriceps"
+      "calves"
     ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 6
+      "calves": 6
     },
     "isCustomExercise": true
   },
@@ -1209,14 +1364,14 @@
     "mechanic": "isolation",
     "equipment": "body only",
     "primaryMuscles": [
-      "quadriceps"
+      "calves"
     ],
     "secondaryMuscles": [],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "quadriceps": 6
+      "calves": 6
     },
     "isCustomExercise": true
   },
@@ -1227,21 +1382,27 @@
     "mechanic": "compound",
     "equipment": "body only",
     "primaryMuscles": [
-      "quadriceps"
+      "traps",
+      "lower back",
+      "forearms",
+      "abdominals",
+      "quadriceps",
+      "calves"
     ],
     "secondaryMuscles": [
-      "lats",
-      "shoulders",
-      "abdominals"
+      "shoulders"
     ],
     "instructions": [],
     "category": "strength",
     "images": [],
     "muscleScores": {
-      "lats": 4,
+      "traps": 4,
+      "lower back": 4,
       "shoulders": 3,
+      "forearms": 4,
       "abdominals": 4,
-      "quadriceps": 6
+      "quadriceps": 4,
+      "calves": 4
     },
     "isCustomExercise": true
   }

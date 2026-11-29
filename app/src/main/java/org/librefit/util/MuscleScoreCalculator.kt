@@ -27,12 +27,18 @@ object MuscleScoreCalculator {
      */
     val ratedMuscles: List<Muscle> = listOf(
         Muscle.LATS,
+        Muscle.TRAPS,
+        Muscle.LOWER_BACK,
         Muscle.CHEST,
         Muscle.SHOULDERS,
         Muscle.BICEPS,
+        Muscle.FOREARMS,
         Muscle.TRICEPS,
         Muscle.ABDOMINALS,
-        Muscle.QUADRICEPS
+        Muscle.QUADRICEPS,
+        Muscle.HAMSTRINGS,
+        Muscle.GLUTES,
+        Muscle.CALVES
     )
 
     /**

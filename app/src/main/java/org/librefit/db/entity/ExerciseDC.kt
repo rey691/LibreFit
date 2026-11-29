@@ -202,5 +202,7 @@ data class ExerciseDC(
     val images: List<String> = listOf(),
     @ColumnInfo(defaultValue = "{}")
     val muscleScores: Map<Muscle, Int> = emptyMap(),
-    val isCustomExercise: Boolean = false
+    val isCustomExercise: Boolean = false,
+    @ColumnInfo(defaultValue = "0")
+    val isBundled: Boolean = false
 )

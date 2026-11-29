@@ -15,8 +15,6 @@
     <string name="more_options">Weitere Optionen</string>
     <string name="library">Sammlung</string>
     <string name="recent_workouts">Letzte Workouts</string>
-    <string name="select_workouts">Workouts auswählen</string>
-    <string name="selected_workouts">Ausgewählte Workouts: %1$d</string>
     <string name="data">Daten</string>
     <string name="export">Exportieren</string>
     <string name="cancel">Abbrechen</string>
@@ -36,6 +34,7 @@
     <string name="export_exercises_csv">Übungen exportieren (.csv)</string>
     <string name="import_workouts_csv">Workouts aus .csv importieren</string>
     <string name="export_workout_plans_csv">Trainingspläne exportieren (.csv)</string>
+    <string name="export_workouts_csv">Workouts exportieren (.csv)</string>
     <string name="export_measurements_csv">Messungen exportieren (.csv)</string>
     <string name="import_workouts_success">%1$d Workouts importiert</string>
     <string name="import_workouts_error">Import fehlgeschlagen: ungültige Datei</string>

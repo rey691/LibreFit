@@ -275,6 +275,28 @@ fun SettingsScreen(
         }
     }
 
+    val csvWorkoutsExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildCompletedWorkoutsExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
     val measurementsExportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("text/csv")
     ) { uri ->
@@ -375,6 +397,9 @@ fun SettingsScreen(
         onImportWorkoutsCsv = {
             csvWorkoutsImportLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/csv", "application/octet-stream"))
         },
+        onExportWorkoutsCsv = {
+            csvWorkoutsExportLauncher.launch("librefit_workouts.csv")
+        },
         onExportMeasurementsCsv = {
             measurementsExportLauncher.launch("librefit_measurements.csv")
         }
@@ -414,6 +439,7 @@ private fun SettingsScreenContent(
     onExportExercisesCsv: () -> Unit,
     onExportWorkoutPlansCsv: () -> Unit,
     onImportWorkoutsCsv: () -> Unit,
+    onExportWorkoutsCsv: () -> Unit,
     onExportMeasurementsCsv: () -> Unit,
 ) {
     LibreFitScaffold(
@@ -636,6 +662,15 @@ private fun SettingsScreenContent(
 
             item {
                 SettingItem(
+                    onClick = onExportWorkoutsCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_workouts_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
                     onClick = onExportMeasurementsCsv,
                     icon = painterResource(R.drawable.ic_export),
                     settingName = stringResource(id = R.string.export_measurements_csv),
@@ -756,6 +791,7 @@ fun SettingsScreenPreview() {
             onExportExercisesCsv = {},
             onExportWorkoutPlansCsv = {},
             onImportWorkoutsCsv = {},
+            onExportWorkoutsCsv = {},
             onExportMeasurementsCsv = {}
         )
     }

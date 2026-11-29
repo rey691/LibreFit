@@ -28,7 +28,7 @@ import org.librefit.db.entity.Workout
 
 @Database(
     entities = [Workout::class, Exercise::class, Set::class, Measurement::class, ExerciseDC::class],
-    version = 7,
+    version = 8,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -115,6 +115,24 @@ abstract class AppDatabase : RoomDatabase() {
                         """.trimIndent()
                     )
                 }
+            }
+        }
+
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    ALTER TABLE dataset
+                    ADD COLUMN isBundled INTEGER NOT NULL DEFAULT 0
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    UPDATE dataset
+                    SET isBundled = 1
+                    WHERE isCustomExercise = 1
+                    """.trimIndent()
+                )
             }
         }
     }
