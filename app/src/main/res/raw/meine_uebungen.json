@@ -1,0 +1,1409 @@
+[
+  {
+    "id": "Kreuzheben_-_Langhantel",
+    "name": "Kreuzheben – Langhantel",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "traps",
+      "lower back",
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "forearms",
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 8,
+      "lower back": 8,
+      "forearms": 4,
+      "quadriceps": 8,
+      "hamstrings": 4,
+      "glutes": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kreuzheben_-_Kurzhanteln",
+    "name": "Kreuzheben – Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "lower back",
+      "forearms",
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 6,
+      "lower back": 6,
+      "forearms": 4,
+      "quadriceps": 8,
+      "hamstrings": 4,
+      "glutes": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Klimmzug_-_Parallelgriff",
+    "name": "Klimmzug – Parallelgriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "pull-up bar",
+    "primaryMuscles": [
+      "lats",
+      "shoulders",
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 8,
+      "traps": 4,
+      "shoulders": 7,
+      "biceps": 7,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Klimmzug_-_schulterweiter_Untergriff",
+    "name": "Klimmzug – schulterweiter Untergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "pull-up bar",
+    "primaryMuscles": [
+      "lats",
+      "shoulders",
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 8,
+      "traps": 4,
+      "shoulders": 8,
+      "biceps": 9,
+      "forearms": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Klimmzug_-_weiter_Obergriff_zum_Nacken",
+    "name": "Klimmzug – weiter Obergriff zum Nacken",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "pull-up bar",
+    "primaryMuscles": [
+      "lats",
+      "forearms"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 4,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_vorgebeugt_-_Langhantel_Untergriff",
+    "name": "Rudern vorgebeugt – Langhantel Untergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "lats",
+      "shoulders",
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "lower back",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 7,
+      "traps": 4,
+      "lower back": 4,
+      "shoulders": 8,
+      "biceps": 8,
+      "forearms": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_vorgebeugt_-_Langhantel_Obergriff",
+    "name": "Rudern vorgebeugt – Langhantel Obergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "lats",
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 6,
+      "traps": 4,
+      "lower back": 4,
+      "shoulders": 8,
+      "biceps": 4,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_vorgebeugt_-_T-Bar",
+    "name": "Rudern vorgebeugt – T-Bar",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "lats",
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 5,
+      "traps": 4,
+      "lower back": 4,
+      "shoulders": 6,
+      "biceps": 4,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_Schragbank_Seal_Rows",
+    "name": "Rudern Schrägbank (Seal Rows)",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats",
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 5,
+      "traps": 4,
+      "shoulders": 5,
+      "biceps": 4,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_sitzend_-_Kabel_Parallelgriff",
+    "name": "Rudern sitzend – Kabel Parallelgriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats",
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 7,
+      "traps": 4,
+      "lower back": 2,
+      "shoulders": 7,
+      "biceps": 4,
+      "forearms": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_sitzend_-_Kabel_schulterweiter_Untergriff",
+    "name": "Rudern sitzend – Kabel schulterweiter Untergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "lower back",
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 8,
+      "traps": 4,
+      "lower back": 2,
+      "biceps": 5,
+      "forearms": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Shrugs",
+    "name": "Shrugs",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "traps"
+    ],
+    "secondaryMuscles": [
+      "shoulders",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 5,
+      "shoulders": 3,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Latziehen_zur_Brust_-_Parallelgriff",
+    "name": "Latziehen zur Brust – Parallelgriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats",
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "biceps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 7,
+      "traps": 4,
+      "shoulders": 7,
+      "biceps": 4,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Latziehen_zur_Brust_-_schulterweiter_Untergriff",
+    "name": "Latziehen zur Brust – schulterweiter Untergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats",
+      "shoulders",
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 7,
+      "traps": 4,
+      "shoulders": 8,
+      "biceps": 8,
+      "forearms": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Latziehen_zum_Nacken_-_weiter_Obergriff",
+    "name": "Latziehen zum Nacken – weiter Obergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lats",
+      "forearms"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 4,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Face_Pulls",
+    "name": "Face Pulls",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "traps",
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 5,
+      "shoulders": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Hyperextensions_mit_Gewicht",
+    "name": "Hyperextensions mit Gewicht",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "lower back",
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lower back": 5,
+      "hamstrings": 5,
+      "glutes": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Dips_vorgebeugt_-_Ellbogen_ausgestellt",
+    "name": "Dips vorgebeugt – Ellbogen ausgestellt",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 9,
+      "shoulders": 5,
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Bankdrucken_-_Langhantel",
+    "name": "Bankdrücken – Langhantel",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "chest",
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 8,
+      "shoulders": 8,
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Bankdrucken_-_Kurzhanteln",
+    "name": "Bankdrücken – Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 7,
+      "shoulders": 6,
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Schragbankdrucken_-_Langhantel",
+    "name": "Schrägbankdrücken – Langhantel",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "chest",
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 7,
+      "shoulders": 7,
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Schragbankdrucken_-_Kurzhanteln",
+    "name": "Schrägbankdrücken – Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 6,
+      "shoulders": 6,
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Liegestutz_mit_Partnerhilfe",
+    "name": "Liegestütz mit Partnerhilfe",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 5,
+      "triceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Uberzug_-_Kurzhantel",
+    "name": "Überzug – Kurzhantel",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "lats",
+      "chest"
+    ],
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 6,
+      "chest": 6,
+      "triceps": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Uberzug_-_Langhantel",
+    "name": "Überzug – Langhantel",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "lats"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lats": 6,
+      "chest": 5,
+      "triceps": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Fliegende_Bewegung_-_Kurzhanteln",
+    "name": "Fliegende Bewegung – Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Fliegende_Bewegung_-_Kabel_stehend",
+    "name": "Fliegende Bewegung – Kabel stehend",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Fliegende_Bewegung_-_Kabel_liegend",
+    "name": "Fliegende Bewegung – Kabel liegend",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Fliegende_Bewegung_-_Maschine",
+    "name": "Fliegende Bewegung – Maschine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "chest"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Dips_vorgebeugt_-_Ellbogen_eng_am_Korper",
+    "name": "Dips vorgebeugt – Ellbogen eng am Körper",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "chest",
+      "triceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 6,
+      "shoulders": 9,
+      "triceps": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Seitheben_Kurzhantel",
+    "name": "Seitheben Kurzhantel",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "shoulders": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Seitheben_Maschine",
+    "name": "Seitheben Maschine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "shoulders": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_aufrecht_-_Langhantel_enger_Obergriff",
+    "name": "Rudern aufrecht – Langhantel enger Obergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 4,
+      "shoulders": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Rudern_aufrecht_-_Kabel_enger_Obergriff",
+    "name": "Rudern aufrecht – Kabel enger Obergriff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 4,
+      "shoulders": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Frontdrucken_-_Langhantel_schulterweit",
+    "name": "Frontdrücken – Langhantel schulterweit",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "shoulders": 6,
+      "triceps": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Frontdrucken_-_Kurzhanteln",
+    "name": "Frontdrücken – Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "shoulders": 5,
+      "triceps": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Schulterdrucken_-_Kurzhanteln_mit_Drehung",
+    "name": "Schulterdrücken – Kurzhanteln mit Drehung",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "triceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "shoulders": 5,
+      "triceps": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Schulterdrucken_-_Langhantel_zum_Nacken",
+    "name": "Schulterdrücken – Langhantel zum Nacken",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "shoulders"
+    ],
+    "secondaryMuscles": [
+      "traps",
+      "triceps"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 4,
+      "shoulders": 5,
+      "triceps": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Langhantelcurl",
+    "name": "Langhantelcurl",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "biceps": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kurzhantelcurl_-_Armrotation_sitzend",
+    "name": "Kurzhantelcurl – Armrotation sitzend",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "biceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Reeves_Curls",
+    "name": "Reeves Curls",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "biceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Hammer_Curl",
+    "name": "Hammer Curl",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [
+      "forearms"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "biceps": 5,
+      "forearms": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Konzentrationscurl_-_sitzend",
+    "name": "Konzentrationscurl – sitzend",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "biceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "biceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Dips_aufrecht_-_Ellbogen_eng_am_Korper",
+    "name": "Dips aufrecht – Ellbogen eng am Körper",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "shoulders",
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "chest"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 3,
+      "shoulders": 9,
+      "triceps": 9
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Bankdrucken_enger_Griff",
+    "name": "Bankdrücken enger Griff",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [
+      "chest"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "chest": 3,
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Trizepsdrucken_uber_Kopf",
+    "name": "Trizepsdrücken über Kopf",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "triceps": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Liegestutz_am_Holm",
+    "name": "Liegestütz am Holm",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "triceps": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Trizepsdrucken_-_Kabel_Obergriff",
+    "name": "Trizepsdrücken – Kabel Obergriff",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "cable",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "triceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Trizepsdrucken_-_Seil",
+    "name": "Trizepsdrücken – Seil",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "triceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Stirndrucken",
+    "name": "Stirndrücken",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "triceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "triceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Reverse_Crunch_an_Bank",
+    "name": "Reverse Crunch an Bank",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "abdominals": 9
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Beinheben_-_Armschlaufen_Griffhilfen_Klimmzugstange",
+    "name": "Beinheben – Armschlaufen / Griffhilfen Klimmzugstange",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "pull-up bar",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "abdominals": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Beinheben_-_Barrenstutz",
+    "name": "Beinheben – Barrenstütz",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "abdominals"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "abdominals": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kniebeuge_-_Langhantel",
+    "name": "Kniebeuge – Langhantel",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "lower back",
+      "abdominals",
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "lower back": 3,
+      "abdominals": 3,
+      "quadriceps": 9,
+      "hamstrings": 4,
+      "glutes": 4
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kniebeuge_-_Langhantel_Front",
+    "name": "Kniebeuge – Langhantel Front",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "abdominals",
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "abdominals": 3,
+      "quadriceps": 8,
+      "hamstrings": 3,
+      "glutes": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kniebeuge_lateral_mit_Kurzhanteln",
+    "name": "Kniebeuge lateral mit Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "quadriceps": 7,
+      "hamstrings": 3,
+      "glutes": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kniebeuge_einbeinig",
+    "name": "Kniebeuge einbeinig",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "quadriceps": 7,
+      "hamstrings": 3,
+      "glutes": 3
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Ausfallschritte_-_zwei_Kurzhanteln",
+    "name": "Ausfallschritte – zwei Kurzhanteln",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "dumbbell",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [
+      "forearms",
+      "hamstrings",
+      "glutes"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "forearms": 4,
+      "quadriceps": 7,
+      "hamstrings": 6,
+      "glutes": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Kreuzheben_-_Langhantel_fast_gestreckte_Beine",
+    "name": "Kreuzheben – Langhantel fast gestreckte Beine",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "barbell",
+    "primaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "hamstrings": 7,
+      "glutes": 7
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Beincurls_-_Maschine",
+    "name": "Beincurls – Maschine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "hamstrings": 5,
+      "glutes": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Beinstrecken_-_Maschine",
+    "name": "Beinstrecken – Maschine",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "quadriceps"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "quadriceps": 5
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Wadenheben_-_Maschine_stehend",
+    "name": "Wadenheben – Maschine stehend",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "machine",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "calves": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Wadenheben_-_Eselreiten",
+    "name": "Wadenheben – Eselreiten",
+    "level": "beginner",
+    "mechanic": "isolation",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "calves"
+    ],
+    "secondaryMuscles": [],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "calves": 6
+    },
+    "isCustomExercise": true
+  },
+  {
+    "id": "Farmers_carries",
+    "name": "Farmers carries",
+    "level": "beginner",
+    "mechanic": "compound",
+    "equipment": "body only",
+    "primaryMuscles": [
+      "traps",
+      "lower back",
+      "forearms",
+      "abdominals",
+      "quadriceps",
+      "calves"
+    ],
+    "secondaryMuscles": [
+      "shoulders"
+    ],
+    "instructions": [],
+    "category": "strength",
+    "images": [],
+    "muscleScores": {
+      "traps": 4,
+      "lower back": 4,
+      "shoulders": 3,
+      "forearms": 4,
+      "abdominals": 4,
+      "quadriceps": 4,
+      "calves": 4
+    },
+    "isCustomExercise": true
+  }
+]

@@ -26,6 +26,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,10 +35,12 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -235,6 +238,13 @@ private fun SharedTransitionScope.HomeScreenContent(
     val lazyListState = rememberLazyListState()
     val hapticFeedback = LocalHapticFeedback.current
     var isReorderingEnabled by rememberSaveable { mutableStateOf(false) }
+    var selectedFolder by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val visibleRoutines = if (selectedFolder == null) {
+        routines
+    } else {
+        routines.filter { it.folder == selectedFolder }
+    }
 
     val reorderableLazyListState = rememberReorderableLazyListState(lazyListState) { from, to ->
         // Get the actual Workout IDs from the Reorderable keys
@@ -326,7 +336,15 @@ private fun SharedTransitionScope.HomeScreenContent(
             HeadlineText(stringResource(id = R.string.your_routines))
         }
 
-        if (routines.isEmpty()) {
+        item {
+            RoutineFolderFilterRow(
+                folders = routines.map { it.folder }.filter { it.isNotBlank() }.distinct().sorted(),
+                selectedFolder = selectedFolder,
+                onSelectFolder = { selectedFolder = it }
+            )
+        }
+
+        if (visibleRoutines.isEmpty()) {
             item {
                 Row(
                     modifier = Modifier
@@ -351,7 +369,7 @@ private fun SharedTransitionScope.HomeScreenContent(
             }
         }
 
-        itemsIndexed(routines, key = { _, e -> e.id }) { _, routine ->
+        itemsIndexed(visibleRoutines, key = { _, e -> e.id }) { _, routine ->
             ReorderableItem(reorderableLazyListState, key = routine.id) { isDragging ->
                 val elevation by animateDpAsState(
                     targetValue = if (isDragging) 10.dp else 0.dp,
@@ -476,6 +494,13 @@ private fun SharedTransitionScope.HomeScreenContent(
                                 }
                             }
                         }
+                        if (routine.folder.isNotBlank()) {
+                            Text(
+                                text = routine.folder,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         LibreFitButton(
                             text = stringResource(R.string.start_routine),
                             icon = painterResource(R.drawable.ic_play_arrow),
@@ -596,6 +621,34 @@ fun HomeScreenPreview() {
                     }
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RoutineFolderFilterRow(
+    folders: List<String>,
+    selectedFolder: String?,
+    onSelectFolder: (String?) -> Unit
+) {
+    if (folders.isEmpty()) return
+
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        FilterChip(
+            selected = selectedFolder == null,
+            onClick = { onSelectFolder(null) },
+            label = { Text(stringResource(R.string.all_folders)) }
+        )
+        folders.forEach { folder ->
+            FilterChip(
+                selected = selectedFolder == folder,
+                onClick = { onSelectFolder(folder) },
+                label = { Text(folder) }
+            )
         }
     }
 }

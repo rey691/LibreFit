@@ -23,6 +23,7 @@ import org.librefit.enums.exercise.Force
 import org.librefit.enums.exercise.Level
 import org.librefit.enums.exercise.Mechanic
 import org.librefit.enums.exercise.Muscle
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.DialogPreference
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
@@ -135,6 +136,11 @@ object Formatter {
             ThemeMode.LIGHT -> R.string.theme_light
             ThemeMode.DARK -> R.string.theme_dark
             ThemeMode.SYSTEM -> R.string.follow_system
+            AppColorScheme.AMBER -> R.string.color_scheme_amber
+            AppColorScheme.BLUE -> R.string.color_scheme_blue
+            AppColorScheme.GREEN -> R.string.color_scheme_green
+            AppColorScheme.RED -> R.string.color_scheme_red
+            AppColorScheme.PURPLE -> R.string.color_scheme_purple
             UnitSystem.METRIC -> R.string.metric
             UnitSystem.IMPERIAL -> R.string.imperial
             RoutineUpdateMode.NEVER -> R.string.dont_update
@@ -356,6 +362,14 @@ object Formatter {
     fun Double.getDecimalDigitsAsInteger(@IntRange(0, 8) numberOfDigits: Int = 2): Int {
         val factor = 10.0.pow(numberOfDigits)
         return ((this - truncate(this)) * factor).toInt()
+    }
+
+    /**
+     * Formats a circumference in centimeters without trailing zeros (e.g. 34.5 -> "34.5",
+     * 35.0 -> "35").
+     */
+    fun formatCircumference(value: Double): String {
+        return if (value % 1.0 == 0.0) value.toLong().toString() else value.toString()
     }
 }
 

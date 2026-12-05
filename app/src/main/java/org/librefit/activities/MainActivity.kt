@@ -59,11 +59,13 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             val theme by userPreferences.themeMode.collectAsStateWithLifecycle()
+            val colorScheme by userPreferences.colorScheme.collectAsStateWithLifecycle()
             val dynamicColor by userPreferences.materialMode.collectAsStateWithLifecycle()
 
             LibreFitTheme(
                 dynamicColor = dynamicColor,
                 themeMode = theme,
+                appColorScheme = colorScheme,
             ) {
                 NavigationHost(
                     initialDeepLink = initialDeepLink,

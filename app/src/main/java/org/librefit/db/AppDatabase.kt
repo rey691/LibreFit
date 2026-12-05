@@ -28,7 +28,7 @@ import org.librefit.db.entity.Workout
 
 @Database(
     entities = [Workout::class, Exercise::class, Set::class, Measurement::class, ExerciseDC::class],
-    version = 5,
+    version = 8,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -70,6 +70,67 @@ abstract class AppDatabase : RoomDatabase() {
                     """
                     CREATE INDEX IF NOT EXISTS index_exercises_idExerciseDC
                     ON exercises(idExerciseDC)
+                    """.trimIndent()
+                )
+            }
+        }
+
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    ALTER TABLE dataset
+                    ADD COLUMN muscleScores TEXT NOT NULL DEFAULT '{}'
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    ALTER TABLE workouts
+                    ADD COLUMN folder TEXT NOT NULL DEFAULT ''
+                    """.trimIndent()
+                )
+            }
+        }
+
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                listOf(
+                    "forearmLeft",
+                    "forearmRight",
+                    "upperArmLeft",
+                    "upperArmRight",
+                    "thighLeft",
+                    "thighRight",
+                    "calfLeft",
+                    "calfRight",
+                    "hip",
+                    "waist",
+                    "chest",
+                    "shoulder"
+                ).forEach { column ->
+                    db.execSQL(
+                        """
+                        ALTER TABLE measurements
+                        ADD COLUMN $column REAL NOT NULL DEFAULT 0.0
+                        """.trimIndent()
+                    )
+                }
+            }
+        }
+
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    ALTER TABLE dataset
+                    ADD COLUMN isBundled INTEGER NOT NULL DEFAULT 0
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    UPDATE dataset
+                    SET isBundled = 1
+                    WHERE isCustomExercise = 1
                     """.trimIndent()
                 )
             }

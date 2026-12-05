@@ -9,6 +9,9 @@
 package org.librefit.ui.screens.settings
 
 import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.animateContentSize
@@ -30,6 +33,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,6 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,11 +50,14 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.librefit.R
 import org.librefit.enums.userPreferences.DialogPreference
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.enums.userPreferences.UnitSystem
 import org.librefit.ui.components.HeadlineText
@@ -65,7 +73,6 @@ import kotlin.random.Random
 @Composable
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
-    onNavigateToSupportScreen: () -> Unit,
     viewModel: SettingsScreenViewModel = koinViewModel()
 ) {
     val routineUpdateMode by viewModel.routineUpdateMode.collectAsStateWithLifecycle()
@@ -75,6 +82,8 @@ fun SettingsScreen(
     val selectedLanguage by viewModel.language.collectAsStateWithLifecycle()
 
     val selectedTheme by viewModel.themeMode.collectAsStateWithLifecycle()
+
+    val selectedColorScheme by viewModel.colorScheme.collectAsStateWithLifecycle()
 
     val keepWorkoutScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle()
 
@@ -86,8 +95,6 @@ fun SettingsScreen(
 
     val currentPreference by viewModel.currentPreference.collectAsStateWithLifecycle()
 
-    val isSupporter by viewModel.isSupporter.collectAsStateWithLifecycle()
-
     val isWorkoutHeaderSticky by viewModel.isWorkoutHeaderSticky.collectAsStateWithLifecycle()
 
     val useScrollWheelForInput by viewModel.useScrollWheelForInput.collectAsStateWithLifecycle()
@@ -95,6 +102,222 @@ fun SettingsScreen(
     val showExercisesImages by viewModel.showExercisesImages.collectAsStateWithLifecycle()
 
     val dismissScrollWheelInputAutomatically by viewModel.dismissScrollWheelInputAutomatically.collectAsStateWithLifecycle()
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    val exercisesExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val json = viewModel.buildCustomExercisesExportJson()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(json.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val plansExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val json = viewModel.buildWorkoutPlansExportJson()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(json.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val odsImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val result = runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use {
+                        it.readBytes()
+                    } ?: throw IllegalArgumentException()
+                    viewModel.importExercisesFromOds(bytes)
+                }
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        result.fold(
+                            onSuccess = {
+                                context.getString(R.string.import_exercises_success, it)
+                            },
+                            onFailure = { context.getString(R.string.import_exercises_error) }
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvExercisesImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val result = runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use {
+                        it.readBytes()
+                    } ?: throw IllegalArgumentException()
+                    viewModel.importExercisesFromCsv(bytes)
+                }
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        result.fold(
+                            onSuccess = {
+                                context.getString(R.string.import_exercises_success, it)
+                            },
+                            onFailure = { context.getString(R.string.import_exercises_error) }
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvExercisesExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildCustomExercisesExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvPlansExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildWorkoutPlansExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvWorkoutsImportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val result = runCatching {
+                    val bytes = context.contentResolver.openInputStream(uri)?.use {
+                        it.readBytes()
+                    } ?: throw IllegalArgumentException()
+                    viewModel.importWorkoutsFromCsv(bytes)
+                }
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        result.fold(
+                            onSuccess = {
+                                context.getString(R.string.import_workouts_success, it)
+                            },
+                            onFailure = { context.getString(R.string.import_workouts_error) }
+                        ),
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val csvWorkoutsExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildCompletedWorkoutsExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+
+    val measurementsExportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("text/csv")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch(Dispatchers.IO) {
+                val csv = viewModel.buildMeasurementsExportCsv()
+                val ok = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.use {
+                        it.write(csv.toByteArray())
+                    } != null
+                }.getOrDefault(false)
+                scope.launch(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (ok) R.string.export_done else R.string.export_error,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
 
     preferences?.let {
         PreferenceDialog(
@@ -129,13 +352,12 @@ fun SettingsScreen(
 
     SettingsScreenContent(
         onNavigateBack = onNavigateBack,
-        onNavigateToSupportScreen = onNavigateToSupportScreen,
         selectedTheme = selectedTheme,
+        selectedColorScheme = selectedColorScheme,
         materialModeOn = materialModeOn,
         selectedLanguage = selectedLanguage,
         keepWorkoutScreenOn = keepWorkoutScreenOn,
         restTimerSoundOn = restTimerSoundOn,
-        isSupporter = isSupporter,
         useScrollWheelForInput = useScrollWheelForInput,
         showExercisesImages = showExercisesImages,
         isWorkoutHeaderSticky = isWorkoutHeaderSticky,
@@ -152,7 +374,34 @@ fun SettingsScreen(
         showConfirmDialogShowExerciseImages = {
             showConfirmDialogDisplayExerciseImages = true
         },
-        onDismissScrollWhellInputAutomaticallyChange = viewModel::saveDismissScrollWheelInputAutomatically
+        onDismissScrollWhellInputAutomaticallyChange = viewModel::saveDismissScrollWheelInputAutomatically,
+        onExportExercises = {
+            exercisesExportLauncher.launch("librefit_exercises.json")
+        },
+        onExportWorkoutPlans = {
+            plansExportLauncher.launch("librefit_workout_plans.json")
+        },
+        onImportExercisesOds = {
+            odsImportLauncher.launch(arrayOf("application/vnd.oasis.opendocument.spreadsheet", "application/octet-stream"))
+        },
+        onImportExercisesCsv = {
+            csvExercisesImportLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/csv", "application/octet-stream"))
+        },
+        onExportExercisesCsv = {
+            csvExercisesExportLauncher.launch("librefit_exercises.csv")
+        },
+        onExportWorkoutPlansCsv = {
+            csvPlansExportLauncher.launch("librefit_workout_plans.csv")
+        },
+        onImportWorkoutsCsv = {
+            csvWorkoutsImportLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "text/plain", "application/csv", "application/octet-stream"))
+        },
+        onExportWorkoutsCsv = {
+            csvWorkoutsExportLauncher.launch("librefit_workouts.csv")
+        },
+        onExportMeasurementsCsv = {
+            measurementsExportLauncher.launch("librefit_measurements.csv")
+        }
     )
 }
 
@@ -160,13 +409,12 @@ fun SettingsScreen(
 @Composable
 private fun SettingsScreenContent(
     onNavigateBack: () -> Unit,
-    onNavigateToSupportScreen: () -> Unit,
     selectedTheme: ThemeMode,
+    selectedColorScheme: AppColorScheme,
     materialModeOn: Boolean,
     selectedLanguage: Language,
     keepWorkoutScreenOn: Boolean,
     restTimerSoundOn: Boolean,
-    isSupporter: Boolean,
     isWorkoutHeaderSticky: Boolean,
     useScrollWheelForInput: Boolean,
     showExercisesImages: Boolean?,
@@ -182,6 +430,15 @@ private fun SettingsScreenContent(
     onShowExercisesImagesChange: (Boolean) -> Unit,
     showConfirmDialogShowExerciseImages: () -> Unit,
     onDismissScrollWhellInputAutomaticallyChange: (Boolean) -> Unit,
+    onExportExercises: () -> Unit,
+    onExportWorkoutPlans: () -> Unit,
+    onImportExercisesOds: () -> Unit,
+    onImportExercisesCsv: () -> Unit,
+    onExportExercisesCsv: () -> Unit,
+    onExportWorkoutPlansCsv: () -> Unit,
+    onImportWorkoutsCsv: () -> Unit,
+    onExportWorkoutsCsv: () -> Unit,
+    onExportMeasurementsCsv: () -> Unit,
 ) {
     LibreFitScaffold(
         title = AnnotatedString(stringResource(id = R.string.settings)),
@@ -201,16 +458,21 @@ private fun SettingsScreenContent(
                 )
             }
 
+            item {
+                SettingItem(
+                    onClick = { updatePreferences(AppColorScheme.entries) },
+                    icon = painterResource(R.drawable.ic_palette),
+                    settingName = stringResource(id = R.string.color_scheme),
+                    settingDesc = stringResource(
+                        id = Formatter.preferenceToStringId(selectedColorScheme)
+                    )
+                )
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 item {
                     SettingItem(
-                        onClick = {
-                            if (isSupporter) {
-                                onMaterialModeChange(!materialModeOn)
-                            } else {
-                                onNavigateToSupportScreen()
-                            }
-                        },
+                        onClick = { onMaterialModeChange(!materialModeOn) },
                         icon = painterResource(R.drawable.ic_material),
                         settingName = stringResource(id = R.string.material_you),
                         settingDesc = stringResource(
@@ -335,6 +597,89 @@ private fun SettingsScreenContent(
                     )
                 }
             }
+
+            item { HeadlineText(text = stringResource(id = R.string.data)) }
+
+            item {
+                SettingItem(
+                    onClick = onImportExercisesOds,
+                    icon = painterResource(R.drawable.ic_open_new),
+                    settingName = stringResource(id = R.string.import_exercises_ods),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportExercises,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_exercises),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportWorkoutPlans,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_workout_plans),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onImportExercisesCsv,
+                    icon = painterResource(R.drawable.ic_open_new),
+                    settingName = stringResource(id = R.string.import_exercises_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportExercisesCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_exercises_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onImportWorkoutsCsv,
+                    icon = painterResource(R.drawable.ic_open_new),
+                    settingName = stringResource(id = R.string.import_workouts_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportWorkoutPlansCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_workout_plans_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportWorkoutsCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_workouts_csv),
+                    settingDesc = ""
+                )
+            }
+
+            item {
+                SettingItem(
+                    onClick = onExportMeasurementsCsv,
+                    icon = painterResource(R.drawable.ic_export),
+                    settingName = stringResource(id = R.string.export_measurements_csv),
+                    settingDesc = ""
+                )
+            }
         }
     }
 }
@@ -418,14 +763,13 @@ fun SettingsScreenPreview() {
     LibreFitTheme(dynamicColor = materialModeOn, themeMode = theme) {
         SettingsScreenContent(
             onNavigateBack = {},
-            onNavigateToSupportScreen = {},
             selectedTheme = theme,
+            selectedColorScheme = AppColorScheme.AMBER,
             materialModeOn = materialModeOn,
             selectedLanguage = Language.SYSTEM,
             keepWorkoutScreenOn = keepWorkoutScreenOn,
             restTimerSoundOn = restTimerSoundOn,
             updatePreferences = {},
-            isSupporter = Random.nextBoolean(),
             isWorkoutHeaderSticky = isWorkoutHeaderSticky,
             useScrollWheelForInput = useScrollWheelForInput,
             showExercisesImages = displayExercisesImages,
@@ -441,7 +785,16 @@ fun SettingsScreenPreview() {
             showConfirmDialogShowExerciseImages = {},
             onDismissScrollWhellInputAutomaticallyChange = {
                 dismissScrollWheelInputAutomatically = it
-            }
+            },
+            onExportExercises = {},
+            onExportWorkoutPlans = {},
+            onImportExercisesOds = {},
+            onImportExercisesCsv = {},
+            onExportExercisesCsv = {},
+            onExportWorkoutPlansCsv = {},
+            onImportWorkoutsCsv = {},
+            onExportWorkoutsCsv = {},
+            onExportMeasurementsCsv = {}
         )
     }
 }

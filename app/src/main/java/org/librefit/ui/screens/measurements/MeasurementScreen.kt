@@ -68,6 +68,7 @@ import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.librefit.R
 import org.librefit.db.entity.Measurement
+import org.librefit.enums.CircumferenceType
 import org.librefit.enums.MeasurementCardState
 import org.librefit.enums.chart.MeasurementChart
 import org.librefit.enums.userPreferences.ThemeMode
@@ -121,6 +122,8 @@ fun MeasurementScreen(
     val fatMass by viewModel.fatMass.collectAsStateWithLifecycle()
 
     val notes by viewModel.notes.collectAsStateWithLifecycle()
+
+    val circumferences by viewModel.circumferences.collectAsStateWithLifecycle()
 
     val measurementCardState by viewModel.measurementCardState.collectAsStateWithLifecycle()
 
@@ -208,12 +211,14 @@ fun MeasurementScreen(
         fatMass = fatMass?.toString() ?: "",
         leanMass = leanMass?.toString() ?: "",
         notes = notes,
+        circumferences = circumferences,
         useScrollWheelForInput = useScrollWheelForInput,
         measurementChart = measurementChart,
         updateBodyweight = viewModel::updateBodyweight,
         updateFatMass = viewModel::updateFatMass,
         updateLeanMass = viewModel::updateLeanMass,
         updateNotes = viewModel::updateNotes,
+        updateCircumference = viewModel::updateCircumference,
         showDatePickerDialog = { showDatePickerDialog.value = true },
         showConfirmDialog = {
             idMeasurementToDelete.value = it
@@ -243,6 +248,7 @@ private fun MeasurementScreenContent(
     fatMass: String,
     leanMass: String,
     notes: String,
+    circumferences: Map<CircumferenceType, Double?>,
     date: LocalDateTime,
     measurementChart: MeasurementChart,
     measurementCardState: MeasurementCardState,
@@ -251,6 +257,7 @@ private fun MeasurementScreenContent(
     updateLeanMass: (String) -> Unit,
     updateFatMass: (String) -> Unit,
     updateNotes: (String) -> Unit,
+    updateCircumference: (CircumferenceType, String) -> Unit,
     showDatePickerDialog: () -> Unit,
     showConfirmDialog: (Long) -> Unit,
     updateIdMeasurement: (Long) -> Unit,
@@ -436,6 +443,16 @@ private fun MeasurementScreenContent(
                                     )
                                 }
 
+                                Text(
+                                    text = stringResource(R.string.circumferences),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+
+                                CircumferenceInputs(
+                                    circumferences = circumferences,
+                                    updateCircumference = updateCircumference
+                                )
+
                                 OutlinedTextField(
                                     shape = MaterialTheme.shapes.large,
                                     modifier = Modifier.fillMaxWidth(),
@@ -605,6 +622,18 @@ private fun MeasurementScreenContent(
                             )
                         }
 
+                        if (m.circumferences.isNotEmpty()) {
+                            HorizontalDivider()
+                            m.circumferences.forEach { (type, value) ->
+                                Text(
+                                    formatDetails(
+                                        stringResource(type.labelRes),
+                                        Formatter.formatCircumference(value)
+                                    )
+                                )
+                            }
+                        }
+
                         if (m.notes != "") {
                             HorizontalDivider()
                             Text(
@@ -613,6 +642,38 @@ private fun MeasurementScreenContent(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CircumferenceInputs(
+    circumferences: Map<CircumferenceType, Double?>,
+    updateCircumference: (CircumferenceType, String) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        CircumferenceType.entries.chunked(2).forEach { pair ->
+            Row {
+                pair.forEachIndexed { index, type ->
+                    if (index > 0) Spacer(modifier = Modifier.width(10.dp))
+                    OutlinedTextField(
+                        shape = MaterialTheme.shapes.large,
+                        modifier = Modifier.weight(1f),
+                        value = circumferences[type]?.let { Formatter.formatCircumference(it) } ?: "",
+                        label = { Text(stringResource(type.labelRes)) },
+                        suffix = { Text("cm") },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        onValueChange = { newValue ->
+                            updateCircumference(
+                                type,
+                                Formatter.normalizeNumericString(newValue)
+                            )
+                        }
+                    )
+                }
+                if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
             }
         }
     }
@@ -681,6 +742,8 @@ private fun MeasurementScreenPreview() {
             fatMass = "12",
             leanMass = "22",
             notes = "This is a note",
+            circumferences = emptyMap(),
+            updateCircumference = { _, _ -> },
             updateBodyweight = {},
             updateLeanMass = {},
             updateFatMass = {},

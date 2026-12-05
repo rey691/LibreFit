@@ -114,6 +114,21 @@ class EditExerciseScreenViewModel(
         }
     }
 
+    /**
+     * Sets the score of [muscle] to [score] (0-9). A score of 0 removes the entry.
+     */
+    fun updateMuscleScore(muscle: Muscle, score: Int) {
+        _exerciseDC.update { e ->
+            e.copy(
+                muscleScores = if (score <= 0) {
+                    e.muscleScores - muscle
+                } else {
+                    e.muscleScores + (muscle to score.coerceIn(1, 9))
+                }
+            )
+        }
+    }
+
     fun updateInstructions(newInstructions: String) {
         _exerciseDC.update {
             it.copy(instructions = persistentListOf(newInstructions))

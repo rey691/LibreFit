@@ -38,6 +38,7 @@ import org.librefit.ui.screens.infoExercise.InfoExerciseScreenViewModel
 import org.librefit.ui.screens.infoWorkout.InfoWorkoutScreenViewModel
 import org.librefit.ui.screens.measurements.MeasurementScreenViewModel
 import org.librefit.ui.screens.profile.ProfileScreenViewModel
+import org.librefit.ui.screens.recentWorkouts.RecentWorkoutsViewModel
 import org.librefit.ui.screens.settings.SettingsScreenViewModel
 import org.librefit.ui.screens.shared.SharedViewModel
 import org.librefit.ui.screens.statistics.StatisticsScreenViewModel
@@ -84,6 +85,7 @@ val libreFitModules = module {
     viewModelOf(::ExercisesScreenViewModel)
     viewModelOf(::HomeScreenViewModel)
     viewModelOf(::ProfileScreenViewModel)
+    viewModelOf(::RecentWorkoutsViewModel)
     viewModelOf(::SettingsScreenViewModel)
     viewModelOf(::StatisticsScreenViewModel)
 

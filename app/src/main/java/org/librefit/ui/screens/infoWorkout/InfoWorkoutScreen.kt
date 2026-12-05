@@ -53,6 +53,7 @@ import org.librefit.models.Weight
 import org.librefit.nav.Route
 import org.librefit.ui.components.ExerciseCardSmall
 import org.librefit.ui.components.HeadlineText
+import org.librefit.ui.components.MuscleScoreList
 import org.librefit.ui.components.LibreFitButton
 import org.librefit.ui.components.LibreFitLazyColumn
 import org.librefit.ui.components.LibreFitScaffold
@@ -68,6 +69,7 @@ import org.librefit.ui.models.formatToText
 import org.librefit.ui.theme.LibreFitTheme
 import org.librefit.util.Formatter
 import org.librefit.util.Formatter.formatDetails
+import org.librefit.util.MuscleScoreCalculator
 import org.librefit.util.Formatter.formatTime
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -308,6 +310,30 @@ private fun SharedTransitionScope.InfoWorkoutScreenContent(
                     }
 
 
+                }
+            }
+
+            if (isRoutine) {
+                item {
+                    val planScores = MuscleScoreCalculator.aggregate(exercises)
+                    if (planScores.isNotEmpty()) {
+                        ElevatedCard(
+                            shape = MaterialTheme.shapes.extraLarge
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(20.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.plan_muscle_scores),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                MuscleScoreList(scores = planScores)
+                            }
+                        }
+                    }
                 }
             }
 

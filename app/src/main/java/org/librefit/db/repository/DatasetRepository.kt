@@ -26,7 +26,7 @@ import org.librefit.ui.models.UiExerciseDC
 import org.librefit.ui.models.mappers.toUi
 
 /**
- * Repository class to provide `res/raw/exercises.json` as a [List] of [ExerciseDC].
+ * Repository class to provide the user's exercises as a [List] of [ExerciseDC].
  *
  * This class serves as a mediator between [DatasetDao] and the
  * application, providing a clean API for data access.
@@ -58,18 +58,30 @@ class DatasetRepository(
 
             // Update dataset only on app update
             if (pastVersion != currentVersion) {
-                val jsonFile =
-                    context.resources.openRawResource(R.raw.exercises).bufferedReader().use {
-                        it.readText()
-                    }
-
                 val json = Json
 
-                // All entries of all enums must be annotated with @SerialName with its corresponding value in json file
-                val exercises = json.decodeFromString<List<ExerciseDC>>(jsonFile)
+                // The dataset consists only of the user's personal exercises (with muscle scores)
+                val userExercises = runCatching {
+                    context.resources.openRawResource(R.raw.meine_uebungen).bufferedReader().use {
+                        json.decodeFromString<List<ExerciseDC>>(it.readText())
+                    }
+                }.getOrDefault(emptyList())
 
-                // Set the dataset into the database using the DAO
-                datasetDao.setDataset(exercises)
+                if (userExercises.isNotEmpty()) {
+                    val bundled = userExercises.map { it.copy(isBundled = true) }
+
+                    // Set the dataset into the database using the DAO
+                    datasetDao.setDataset(bundled)
+
+                    // Remove the exercises of previous app versions unless they are referenced
+                    // by workouts and still part of the bundled dataset
+                    datasetDao.deleteReplacedBundledExercises(bundled.map { it.id })
+                } else {
+                    datasetDao.setDataset(userExercises)
+                }
+
+                // Remove the former built-in exercises unless they are referenced by workouts
+                datasetDao.deleteUnreferencedStockExercises()
 
                 // Save version
                 userPreferencesRepository.savePastVersionCode(currentVersion)
@@ -78,6 +90,10 @@ class DatasetRepository(
     }
 
     val customExercises = datasetDao.getCustomExercises()
+
+    suspend fun upsertExercises(exercisesDC: List<ExerciseDC>) {
+        datasetDao.setDataset(exercisesDC)
+    }
 
     suspend fun upsertExercise(exerciseDC: ExerciseDC) {
         datasetDao.upsertExercise(exerciseDC)

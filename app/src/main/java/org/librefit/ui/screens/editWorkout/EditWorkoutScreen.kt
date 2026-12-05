@@ -76,7 +76,6 @@ fun SharedTransitionScope.EditWorkoutScreen(
     onNavigateToInfoExercise: (Long, String) -> Unit,
     onNavigateToAddExercises: () -> Unit,
     onNavigateToBeforeSavingScreen: (Long) -> Unit,
-    onNavigateToSuccessScreen: () -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope,
     route: Route.EditWorkoutScreen,
     viewModel: EditWorkoutScreenViewModel = koinViewModel { parametersOf(route) }
@@ -120,7 +119,6 @@ fun SharedTransitionScope.EditWorkoutScreen(
         onNavigateToInfoExercise = onNavigateToInfoExercise,
         onNavigateToAddExercises = onNavigateToAddExercises,
         onNavigateToBeforeSavingScreen = onNavigateToBeforeSavingScreen,
-        onNavigateToSuccessScreen = onNavigateToSuccessScreen,
         animatedVisibilityScope = animatedVisibilityScope,
         typeOfEdit = viewModel.getTypeOfEdit(),
         exercisesWithSets = exercises,
@@ -133,6 +131,7 @@ fun SharedTransitionScope.EditWorkoutScreen(
         defaultBarWeight = defaultBarWeight,
         updateTitle = viewModel::updateTitle,
         updateNotes = viewModel::updateNotes,
+        updateFolder = viewModel::updateFolder,
         updateSetTime = viewModel::updateSetTime,
         updateSetReps = viewModel::updateSetReps,
         updateSetLoad = viewModel::updateSetLoad,
@@ -159,7 +158,6 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
     onNavigateToInfoExercise: (Long, String) -> Unit,
     onNavigateToAddExercises: () -> Unit,
     onNavigateToBeforeSavingScreen: (Long) -> Unit,
-    onNavigateToSuccessScreen: () -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope,
     typeOfEdit: Boolean?,
     exercisesWithSets: List<UiExerciseWithSets>,
@@ -172,6 +170,7 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
     defaultBarWeight: Double?,
     updateTitle: (String) -> Unit,
     updateNotes: (String) -> Unit,
+    updateFolder: (String) -> Unit,
     deleteSet: (Long) -> Unit,
     updateSetTime: (Int, Long) -> Unit,
     updateSetReps: (Int, Long) -> Unit,
@@ -264,7 +263,7 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
                 onNavigateToBeforeSavingScreen(workout.id)
             } else {
                 saveWorkoutWithExercisesInDB()
-                onNavigateToSuccessScreen()
+                onNavigateBack()
             }
         }),
         actionsDescription = persistentListOf(
@@ -319,6 +318,18 @@ private fun SharedTransitionScope.EditWorkoutScreenContent(
                         updateNotes(newNotes)
                     },
                     label = { Text(text = stringResource(id = R.string.notes)) },
+                )
+            }
+            item {
+                OutlinedTextField(
+                    shape = MaterialTheme.shapes.large,
+                    value = workout.folder,
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    onValueChange = { newFolder ->
+                        updateFolder(newFolder)
+                    },
+                    label = { Text(text = stringResource(id = R.string.folder)) },
                 )
             }
             item {
@@ -407,7 +418,6 @@ private fun EditWorkoutScreenPreview() {
                     onNavigateToInfoExercise = { _, _ -> },
                     onNavigateToAddExercises = {},
                     onNavigateToBeforeSavingScreen = {},
-                    onNavigateToSuccessScreen = {},
                     animatedVisibilityScope = this,
                     typeOfEdit = typeOfEdit,
                     exercisesWithSets = persistentListOf(
@@ -445,6 +455,7 @@ private fun EditWorkoutScreenPreview() {
                     defaultBarWeight = null,
                     updateTitle = { _ -> },
                     updateNotes = { _ -> },
+                    updateFolder = { _ -> },
                     addSetToExercise = { _ -> },
                     deleteExercise = { _ -> },
                     deleteSet = { _ -> },

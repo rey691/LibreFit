@@ -40,6 +40,18 @@ class ExerciseDCConverter {
         return json.encodeToString(list)
     }
 
+    @TypeConverter
+    fun fromMuscleScoreMap(value: String?): Map<Muscle, Int> {
+        return value?.let {
+            json.decodeFromString<Map<String, Int>>(it).mapKeys { entry -> Muscle.valueOf(entry.key) }
+        } ?: emptyMap()
+    }
+
+    @TypeConverter
+    fun toMuscleScoreMap(map: Map<Muscle, Int>?): String {
+        return json.encodeToString(map?.mapKeys { it.key.name } ?: emptyMap())
+    }
+
     // Converters for Enums
     @TypeConverter
     fun fromForce(value: String?): Force? = value?.let { Force.valueOf(it) }
