@@ -113,7 +113,6 @@ fun SharedTransitionScope.ExercisesScreen(
     onNavigateBack: () -> Unit,
     onNavigateToInfoExercise: (ExerciseDC) -> Unit,
     onNavigateToEditExercise: () -> Unit,
-    onNavigateToSupportScreen: () -> Unit,
     animatedVisibilityScope: AnimatedVisibilityScope,
     viewModel: ExercisesScreenViewModel = koinViewModel()
 ) {
@@ -127,8 +126,6 @@ fun SharedTransitionScope.ExercisesScreen(
     val selectedExercisesList by viewModel.selectedExercises.collectAsStateWithLifecycle()
 
     val selectedExercisesIds by viewModel.selectedExerciseIds.collectAsStateWithLifecycle()
-
-    val isSupporter by viewModel.isSupporter.collectAsStateWithLifecycle()
 
     val showExercisesImages by viewModel.showExercisesImages.collectAsStateWithLifecycle()
 
@@ -173,9 +170,7 @@ fun SharedTransitionScope.ExercisesScreen(
         actions = actions,
         navigateBack = onNavigateBack,
         navigateToInfoExercise = onNavigateToInfoExercise,
-        navigateToEditExercise = {
-            if (isSupporter) onNavigateToEditExercise() else onNavigateToSupportScreen()
-        }
+        navigateToEditExercise = onNavigateToEditExercise
     )
 
 }

@@ -22,6 +22,7 @@ import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.enums.userPreferences.UnitSystem
 import kotlin.test.AfterTest
@@ -47,6 +48,7 @@ class SettingsScreenViewModelTest {
     // Controllable flows to simulate repository emissions
     private lateinit var language: MutableStateFlow<Language>
     private lateinit var themeMode: MutableStateFlow<ThemeMode>
+    private lateinit var colorScheme: MutableStateFlow<AppColorScheme>
     private lateinit var keepScreenOn: MutableStateFlow<Boolean>
     private lateinit var materialModeOn: MutableStateFlow<Boolean>
     private lateinit var restTimerSoundOn: MutableStateFlow<Boolean>
@@ -74,6 +76,7 @@ class SettingsScreenViewModelTest {
         userPreferencesRepository = mockk()
         language = MutableStateFlow(Language.SYSTEM)
         themeMode = MutableStateFlow(ThemeMode.SYSTEM)
+        colorScheme = MutableStateFlow(AppColorScheme.AMBER)
         keepScreenOn = MutableStateFlow(true)
         materialModeOn = MutableStateFlow(false)
         restTimerSoundOn = MutableStateFlow(true)
@@ -88,6 +91,7 @@ class SettingsScreenViewModelTest {
         // Arrange: Tell the mock what to return when these are accessed
         every { userPreferencesRepository.language } returns language
         every { userPreferencesRepository.themeMode } returns themeMode
+        every { userPreferencesRepository.colorScheme } returns colorScheme
         every { userPreferencesRepository.workoutScreenOn } returns keepScreenOn
         every { userPreferencesRepository.materialMode } returns materialModeOn
         every { userPreferencesRepository.restTimerSoundOn } returns restTimerSoundOn
@@ -104,6 +108,9 @@ class SettingsScreenViewModelTest {
         }
         coEvery { userPreferencesRepository.saveThemeMode(any()) } answers {
             themeMode.value = firstArg()
+        }
+        coEvery { userPreferencesRepository.saveColorScheme(any()) } answers {
+            colorScheme.value = firstArg()
         }
         coEvery { userPreferencesRepository.saveMaterialMode(any()) } answers {
             materialModeOn.value = firstArg()
@@ -270,6 +277,19 @@ class SettingsScreenViewModelTest {
             // Initial emission
             assertEquals(ThemeMode.SYSTEM, awaitItem())
             viewModel.saveThemeMode(expected)
+            assertEquals(expected, awaitItem())
+        }
+    }
+
+    @Test
+    fun `color scheme updates correctly`() = runTest {
+        // Arrange: set expected value
+        val expected = AppColorScheme.BLUE
+
+        viewModel.colorScheme.test {
+            // Initial emission
+            assertEquals(AppColorScheme.AMBER, awaitItem())
+            viewModel.saveColorScheme(expected)
             assertEquals(expected, awaitItem())
         }
     }

@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.librefit.R
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.DialogPreference
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
@@ -71,6 +72,7 @@ fun PreferenceDialog(
                     when (preferences.first()) {
                         is Language -> R.string.language
                         is ThemeMode -> R.string.theme
+                        is AppColorScheme -> R.string.color_scheme
                         is UnitSystem -> R.string.unit_system
                         is RoutineUpdateMode -> R.string.update_routine_after_workout
                     }
@@ -83,6 +85,7 @@ fun PreferenceDialog(
                     when (preferences.first()) {
                         is Language -> R.drawable.ic_translate
                         is ThemeMode -> R.drawable.ic_dark_mode
+                        is AppColorScheme -> R.drawable.ic_palette
                         is UnitSystem -> R.drawable.ic_weight
                         is RoutineUpdateMode -> R.drawable.ic_refresh
                     }
@@ -164,6 +167,7 @@ private val DialogPreference.isSystemDefault: Boolean
     get() = when (this) {
         is Language -> this == Language.SYSTEM
         is ThemeMode -> this == ThemeMode.SYSTEM
+        is AppColorScheme -> false
         is UnitSystem -> false
         is RoutineUpdateMode -> false
     }

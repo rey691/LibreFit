@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
 import org.librefit.enums.userPreferences.ThemeMode
@@ -37,6 +38,7 @@ import org.librefit.util.configurationChanges
 import java.util.Locale
 
 private val THEME_MODE_KEY = intPreferencesKey("theme_mode")
+private val COLOR_SCHEME_KEY = intPreferencesKey("color_scheme")
 private val MATERIAL_MODE_KEY = booleanPreferencesKey("material_mode")
 private val KEEP_ON_WORKOUT_SCREEN_KEY = booleanPreferencesKey("workout_screen_on")
 private val REQUEST_PERMISSIONS_NEXT_TIME_KEY = booleanPreferencesKey("ask_permission_again")
@@ -88,6 +90,17 @@ class UserPreferencesRepository(
             scope = applicationScope,
             started = SharingStarted.Eagerly,
             initialValue = ThemeMode.SYSTEM
+        )
+
+    val colorScheme: StateFlow<AppColorScheme> = dataStore.data
+        .map { preferences ->
+            AppColorScheme.entries.find { it.value == preferences[COLOR_SCHEME_KEY] }
+                ?: AppColorScheme.AMBER
+        }
+        .stateIn(
+            scope = applicationScope,
+            started = SharingStarted.Eagerly,
+            initialValue = AppColorScheme.AMBER
         )
 
     val materialMode: StateFlow<Boolean> = dataStore.data
@@ -287,6 +300,10 @@ class UserPreferencesRepository(
 
     suspend fun saveThemeMode(mode: ThemeMode) {
         dataStore.edit { preferences -> preferences[THEME_MODE_KEY] = mode.value }
+    }
+
+    suspend fun saveColorScheme(scheme: AppColorScheme) {
+        dataStore.edit { preferences -> preferences[COLOR_SCHEME_KEY] = scheme.value }
     }
 
     suspend fun saveMaterialMode(isEnabled: Boolean) {

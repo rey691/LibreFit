@@ -25,6 +25,7 @@ import org.librefit.db.repository.DatasetRepository
 import org.librefit.db.repository.MeasurementRepository
 import org.librefit.db.repository.UserPreferencesRepository
 import org.librefit.db.repository.WorkoutRepository
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.DialogPreference
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
@@ -52,6 +53,7 @@ class SettingsScreenViewModel(
     private val measurementRepository: MeasurementRepository,
 ) : ViewModel() {
     val themeMode = userPreferences.themeMode
+    val colorScheme = userPreferences.colorScheme
     val materialMode = userPreferences.materialMode
     val keepScreenOn = userPreferences.workoutScreenOn
     val language = userPreferences.language
@@ -66,6 +68,10 @@ class SettingsScreenViewModel(
 
     fun saveThemeMode(mode: ThemeMode) {
         viewModelScope.launch { userPreferences.saveThemeMode(mode) }
+    }
+
+    fun saveColorScheme(scheme: AppColorScheme) {
+        viewModelScope.launch { userPreferences.saveColorScheme(scheme) }
     }
 
     fun saveLanguage(language: Language) {
@@ -125,15 +131,19 @@ class SettingsScreenViewModel(
         preferences,
         language,
         themeMode,
+        colorScheme,
         unitSystem,
         routineUpdateMode
-    ) { p, l, t, u, r ->
+    ) { values ->
+        @Suppress("UNCHECKED_CAST")
+        val p = values[0] as? List<DialogPreference>
         p?.let {
             when (p.first()) {
-                is Language -> l
-                is ThemeMode -> t
-                is UnitSystem -> u
-                is RoutineUpdateMode -> r
+                is Language -> values[1] as Language
+                is ThemeMode -> values[2] as ThemeMode
+                is AppColorScheme -> values[3] as AppColorScheme
+                is UnitSystem -> values[4] as UnitSystem
+                is RoutineUpdateMode -> values[5] as RoutineUpdateMode
             }
         }
     }
@@ -148,6 +158,7 @@ class SettingsScreenViewModel(
         when (newPreference) {
             is Language -> saveLanguage(newPreference)
             is ThemeMode -> saveThemeMode(newPreference)
+            is AppColorScheme -> saveColorScheme(newPreference)
             is UnitSystem -> saveUnitSystem(newPreference)
             is RoutineUpdateMode -> saveRoutineUpdateMode(newPreference)
         }

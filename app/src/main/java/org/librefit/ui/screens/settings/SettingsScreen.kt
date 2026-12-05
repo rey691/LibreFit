@@ -57,6 +57,7 @@ import org.librefit.R
 import org.librefit.enums.userPreferences.DialogPreference
 import org.librefit.enums.userPreferences.Language
 import org.librefit.enums.userPreferences.RoutineUpdateMode
+import org.librefit.enums.userPreferences.AppColorScheme
 import org.librefit.enums.userPreferences.ThemeMode
 import org.librefit.enums.userPreferences.UnitSystem
 import org.librefit.ui.components.HeadlineText
@@ -72,7 +73,6 @@ import kotlin.random.Random
 @Composable
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
-    onNavigateToSupportScreen: () -> Unit,
     viewModel: SettingsScreenViewModel = koinViewModel()
 ) {
     val routineUpdateMode by viewModel.routineUpdateMode.collectAsStateWithLifecycle()
@@ -83,6 +83,8 @@ fun SettingsScreen(
 
     val selectedTheme by viewModel.themeMode.collectAsStateWithLifecycle()
 
+    val selectedColorScheme by viewModel.colorScheme.collectAsStateWithLifecycle()
+
     val keepWorkoutScreenOn by viewModel.keepScreenOn.collectAsStateWithLifecycle()
 
     val materialModeOn by viewModel.materialMode.collectAsStateWithLifecycle()
@@ -92,8 +94,6 @@ fun SettingsScreen(
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
 
     val currentPreference by viewModel.currentPreference.collectAsStateWithLifecycle()
-
-    val isSupporter by viewModel.isSupporter.collectAsStateWithLifecycle()
 
     val isWorkoutHeaderSticky by viewModel.isWorkoutHeaderSticky.collectAsStateWithLifecycle()
 
@@ -352,13 +352,12 @@ fun SettingsScreen(
 
     SettingsScreenContent(
         onNavigateBack = onNavigateBack,
-        onNavigateToSupportScreen = onNavigateToSupportScreen,
         selectedTheme = selectedTheme,
+        selectedColorScheme = selectedColorScheme,
         materialModeOn = materialModeOn,
         selectedLanguage = selectedLanguage,
         keepWorkoutScreenOn = keepWorkoutScreenOn,
         restTimerSoundOn = restTimerSoundOn,
-        isSupporter = isSupporter,
         useScrollWheelForInput = useScrollWheelForInput,
         showExercisesImages = showExercisesImages,
         isWorkoutHeaderSticky = isWorkoutHeaderSticky,
@@ -410,13 +409,12 @@ fun SettingsScreen(
 @Composable
 private fun SettingsScreenContent(
     onNavigateBack: () -> Unit,
-    onNavigateToSupportScreen: () -> Unit,
     selectedTheme: ThemeMode,
+    selectedColorScheme: AppColorScheme,
     materialModeOn: Boolean,
     selectedLanguage: Language,
     keepWorkoutScreenOn: Boolean,
     restTimerSoundOn: Boolean,
-    isSupporter: Boolean,
     isWorkoutHeaderSticky: Boolean,
     useScrollWheelForInput: Boolean,
     showExercisesImages: Boolean?,
@@ -460,16 +458,21 @@ private fun SettingsScreenContent(
                 )
             }
 
+            item {
+                SettingItem(
+                    onClick = { updatePreferences(AppColorScheme.entries) },
+                    icon = painterResource(R.drawable.ic_palette),
+                    settingName = stringResource(id = R.string.color_scheme),
+                    settingDesc = stringResource(
+                        id = Formatter.preferenceToStringId(selectedColorScheme)
+                    )
+                )
+            }
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 item {
                     SettingItem(
-                        onClick = {
-                            if (isSupporter) {
-                                onMaterialModeChange(!materialModeOn)
-                            } else {
-                                onNavigateToSupportScreen()
-                            }
-                        },
+                        onClick = { onMaterialModeChange(!materialModeOn) },
                         icon = painterResource(R.drawable.ic_material),
                         settingName = stringResource(id = R.string.material_you),
                         settingDesc = stringResource(
@@ -760,14 +763,13 @@ fun SettingsScreenPreview() {
     LibreFitTheme(dynamicColor = materialModeOn, themeMode = theme) {
         SettingsScreenContent(
             onNavigateBack = {},
-            onNavigateToSupportScreen = {},
             selectedTheme = theme,
+            selectedColorScheme = AppColorScheme.AMBER,
             materialModeOn = materialModeOn,
             selectedLanguage = Language.SYSTEM,
             keepWorkoutScreenOn = keepWorkoutScreenOn,
             restTimerSoundOn = restTimerSoundOn,
             updatePreferences = {},
-            isSupporter = Random.nextBoolean(),
             isWorkoutHeaderSticky = isWorkoutHeaderSticky,
             useScrollWheelForInput = useScrollWheelForInput,
             showExercisesImages = displayExercisesImages,

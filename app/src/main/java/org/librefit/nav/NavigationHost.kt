@@ -235,9 +235,6 @@ fun NavigationHost(
                             onNavigateToEditExercise = dropUnlessResumed {
                                 backStack.navigate(Route.EditExerciseScreen())
                             },
-                            onNavigateToSupportScreen = dropUnlessResumed {
-                                backStack.navigate(Route.SupportScreen(supporterInfo = true))
-                            },
                             animatedVisibilityScope = LocalNavAnimatedContentScope.current
                         )
                     }
@@ -356,10 +353,7 @@ fun NavigationHost(
                     }
                     entry<Route.SettingsScreen> {
                         SettingsScreen(
-                            onNavigateBack = dropUnlessResumed { backStack.goBack() },
-                            onNavigateToSupportScreen = dropUnlessResumed {
-                                backStack.navigate(Route.SupportScreen(supporterInfo = true))
-                            }
+                            onNavigateBack = dropUnlessResumed { backStack.goBack() }
                         )
                     }
                     entry<Route.SuccessScreen> { key ->
